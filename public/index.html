@@ -1,30 +1,41 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dashboard — RakshaVaani Voice Shield</title><meta name="description" content="A voice agent that interrogates suspicious callers and returns a live scam verdict.">
+<title>Voice Shield — Check a suspicious call in seconds | RakshaVaani</title><meta name="description" content="Got a suspicious call? Type what the caller said and Voice Shield questions the story, then tells you in seconds whether it is a scam — with the exact words that gave it away.">
 <link rel="stylesheet" href="/styles.css"></head><body>
-<header><div class="logo">R</div><div><h1>RakshaVaani Voice Shield</h1><p>The scam-call interrogator · Twilio Conversation Relay</p></div><nav><a href="/" class="active">Dashboard</a><a href="/verdict" class="">Live verdict</a><a href="/history" class="">History</a><a href="/eval" class="">Eval</a><a href="/settings" class="">Settings</a><a href="/about" class="">About</a></nav></header>
+<header><div class="logo" aria-hidden="true">R</div><div><h1>RakshaVaani Voice Shield</h1><p>The scam-call interrogator · Twilio Conversation Relay</p></div><nav aria-label="Main"><a href="/" class="active" aria-current="page">Dashboard</a><a href="/verdict">Live verdict</a><a href="/history">History</a><a href="/eval">Eval</a><a href="/settings">Settings</a><a href="/about">About</a></nav></header>
 <main>
+<div id="demo-notice" class="notice" hidden></div>
 <section class="hero"><span class="badge">TRACK 1 · VOICE AI AGENT</span>
-<h2>Don't just detect the scam call.<br>Interrogate it.</h2>
-<p>Call the number, describe or replay what the suspicious caller said, and a three-agent crew cross-examines the story in real time — then delivers a verdict with the exact red flags quoted back, before any money moves.</p></section>
-<section class="card judge-flow" aria-label="Judge demo flow"><h3>Judge demo — 60 seconds</h3>
-<ol class="steps"><li><strong>Dial / load a script.</strong> Call the Twilio number on the Devpost page, or press “Load scam script” below.</li>
-<li><strong>Read the caller’s lines.</strong> The agent interrogates back — answer as the scammer would, or improvise your own scam.</li>
+<h2>Got a suspicious call?<br>Find out in seconds if it&rsquo;s a scam.</h2>
+<p>Type what the caller said — or tap one button to run a real scam call against the shield. A three-agent crew questions the story and gives you a clear verdict, with the exact words that gave it away, before any money moves.</p>
+<div class="cta-row">
+<button class="cta" id="cta-demo" type="button">▶ Try a demo scam call — 1 click</button>
+<button class="ghost cta-secondary" id="cta-genuine" type="button">See a genuine call instead</button>
+</div>
+<p class="fineprint">No sign-up. No phone call needed. Scripted demo data only — no real calls, no real victim audio.</p></section>
+<section class="card" id="simulator" aria-label="Try the interrogation"><h3>Try the interrogation — the same crew as the phone line</h3>
+<p>Type what the suspicious caller says, one turn at a time. The agent replies with its next question — or its verdict. Or tap a sample call below and watch the whole thing play out.</p>
+<div class="chat" id="chat"><div class="msg agent"><small>VOICE SHIELD AGENT</small>Hi — I&rsquo;m Voice Shield. Paste what the caller just said, or tap &ldquo;Play a scam call&rdquo; below to watch me interrogate one. If it&rsquo;s a scam, I&rsquo;ll show you the exact words that prove it.</div></div>
+<label class="field-label" for="input">What did the caller say?</label>
+<textarea id="input" placeholder="e.g. This is the bank fraud department. Share the OTP we sent so we can stop the transaction."></textarea>
+<p class="hint">Tip: press Ctrl+Enter (or Cmd+Enter on Mac) to send.</p>
+<div class="row"><button id="send" type="button">Send caller turn</button>
+<button class="ghost" id="demo-scam" type="button">Play a scam call</button>
+<button class="ghost" id="demo-genuine" type="button">Play a genuine bank call</button>
+<button class="ghost" id="demo-hindi" type="button">Play a Hindi scam call</button>
+<button class="ghost" id="demo-police" type="button">Play a genuine police call</button>
+<button class="ghost" id="reset" type="button">Start over</button></div>
+<div id="status" aria-live="polite"></div>
+<div id="result" aria-live="polite"></div></section>
+<section class="card judge-flow" aria-label="How to try it"><h3>How to try it — 60 seconds</h3>
+<ol class="steps"><li><strong>Play a sample call</strong> (or type your own caller lines above).</li>
+<li><strong>Read the agent&rsquo;s questions.</strong> It asks the things that break a scammer&rsquo;s script — &ldquo;I&rsquo;ll hang up and call the number on my card. What is your name and case reference?&rdquo;</li>
 <li><strong>Watch the verdict.</strong> Score, matched pattern and the exact quoted red flags update here and on <a href="/verdict">Live verdict</a>.</li>
-<li><strong>Try to fool it.</strong> Load the genuine bank alert or police lost-property call — it must <em>not</em> be flagged.</li></ol></section>
+<li><strong>Try to fool it.</strong> Play the genuine bank or police call — it must <em>not</em> be flagged.</li></ol></section>
 <div class="grid">
 <div class="card"><p class="role">01 · Scout</p><h3>Extracts the claims</h3><p>Who they claim to be, what they ask for, which pressure tactics they use — OTP harvesting, secrecy, stay-on-the-line, personal-account payment.</p></div>
-<div class="card"><p class="role">02 · Interrogator</p><h3>Asks what breaks scripts</h3><p>"I will hang up and call the number on my card — what is your name and case reference?" Genuine callers answer. Scammers threaten, deflect, or flee.</p></div>
+<div class="card"><p class="role">02 · Interrogator</p><h3>Asks what breaks scripts</h3><p>&ldquo;I will hang up and call the number on my card — what is your name and case reference?&rdquo; Genuine callers answer. Scammers threaten, deflect, or flee.</p></div>
 <div class="card"><p class="role">03 · Auditor</p><h3>Scores with receipts</h3><p>A 0–100 risk score where every point traces to a quoted red flag or legitimacy cue. No black box.</p></div></div>
-<section class="card"><h3>Try the interrogation (same crew as the phone line)</h3>
-<p>Type what the suspicious caller says, one turn at a time. The agent replies with its next question — or its verdict.</p>
-<div class="chat" id="chat"></div>
-<textarea id="input" placeholder="e.g. This is the bank fraud department. Share the OTP we sent so we can stop the transaction."></textarea>
-<div class="row"><button id="send">Send caller turn</button>
-<button class="ghost" id="demo-scam">Load scam script</button>
-<button class="ghost" id="demo-genuine">Load genuine bank alert</button>
-<button class="ghost" id="demo-hindi">Load Hindi (romanised) scam</button>
-<button class="ghost" id="demo-police">Load genuine police call</button>
-<button class="ghost" id="reset">Reset</button></div>
-<div id="result" aria-live="polite"></div></section></main>
-<footer><span>Founded by Mohammed Saque N</span><span>·</span><a href="https://rakshavaani.vercel.app">RakshaVaani</a><span>·</span><span>Scripted demo data only — no real victim audio</span><span>·</span><span>© 2026 Mohammed Saque N</span></footer>
+<p class="back-link"><a href="/about">How it works →</a> · <a href="/eval">See the 60-call test results →</a></p></main>
+<footer><nav aria-label="Footer"><a href="/">Dashboard</a><a href="/verdict">Live verdict</a><a href="/history">History</a><a href="/eval">Eval</a><a href="/settings">Settings</a><a href="/about">About</a></nav><span>SAQUE</span><span>·</span><a href="https://rakshavaani.vercel.app">RakshaVaani</a><span>·</span><span>Scripted demo data only — no real victim audio</span><span>·</span><span>© 2026 SAQUE</span></footer>
+<script src="/site.js"></script>
 <script src="/app.js"></script></body></html>

@@ -11,19 +11,20 @@
 <button class="ghost filter" data-filter="genuine">Genuine</button>
 <button class="ghost filter" data-filter="multilingual">Multilingual</button>
 <button class="ghost filter" data-filter="fail">Strict fails</button></div>
-<div style="overflow-x:auto"><table id="tbl"><thead><tr><th>ID</th><th>Label</th><th>Language</th><th>Pattern</th><th>Verdict</th><th>Score</th><th>Strict</th></tr></thead><tbody></tbody></table></div>
+<div style="overflow-x:auto"><table id="tbl"><thead><tr><th>ID</th><th>Label</th><th>Language</th><th>Pattern</th><th>Verdict</th><th>Score</th><th>Strict</th></tr></thead><tbody><tr><td colspan="7">Loading the evaluation…</td></tr></tbody></table></div>
+<p id="eval-error" role="alert"></p>
 <p style="color:var(--muted);line-height:1.6"><strong>Limits, stated plainly:</strong> transcripts are scripted and written by the project author against the same taxonomy the detector implements. Multilingual samples are romanised text, not native script or speech-to-text output, so they test keyword coverage only. This proves the crew implements the taxonomy and does not false-flag these hard negatives — it is not field accuracy on real calls. That needs consented, labelled call data, native-script/ASR-noise testing, and adversarial paraphrases.</p></main>
-<footer><span>Founded by Mohammed Saque N</span><span>·</span><a href="https://rakshavaani.vercel.app">RakshaVaani</a><span>·</span><span>Scripted demo data only — no real victim audio</span><span>·</span><span>© 2026 Mohammed Saque N</span></footer>
+<footer><nav aria-label="Footer"><a href="/">Dashboard</a><a href="/verdict">Live verdict</a><a href="/history">History</a><a href="/eval">Eval</a><a href="/settings">Settings</a><a href="/about">About</a></nav><span>SAQUE</span><span>·</span><a href="https://rakshavaani.vercel.app">RakshaVaani</a><span>·</span><span>Scripted demo data only — no real victim audio</span><span>·</span><span>© 2026 SAQUE</span></footer>
 <script>
 const LABELS={total:'Scripted calls',strictAccuracy:'Strict accuracy',scamDetection_flaggedScamOrSuspicious:'Scams flagged (scam/suspicious)',scamExactVerdict:'Scams exact “scam” verdict',falsePositives_genuineFlagged:'False positives (genuine flagged)',falseNegatives_scamMissed:'False negatives (scams missed)'};
 let ROWS=[];
 function render(filter){const rows=ROWS.filter(r=>filter==='all'||(filter==='multilingual'?r.language!=='en':filter==='fail'?!r.strictPass:r.label===filter));
  document.querySelector('#tbl tbody').innerHTML=rows.map(r=>`<tr><td>${r.id}</td><td>${r.label}</td><td>${r.language}</td><td>${r.pattern}</td><td>${r.verdict}</td><td>${r.score}</td><td class="${r.strictPass?'pass':'fail'}">${r.strictPass?'PASS':'FAIL'}</td></tr>`).join('')||'<tr><td colspan="7">No rows in this filter.</td></tr>';}
-fetch('/api/eval').then(r=>r.json()).then(d=>{ROWS=d.rows;
+fetch('/api/eval').then(r=>{ if(!r.ok) throw new Error('server error '+r.status); return r.json(); }).then(d=>{ROWS=d.rows;
  document.getElementById('eval-count').textContent=d.summary.total;
  document.querySelector('[data-filter=all]').textContent='All '+d.summary.total;
  const cards=Object.entries(d.summary).flatMap(([k,v])=>v&&typeof v==='object'?Object.entries(v).map(([lang,val])=>[`Strict accuracy · ${lang}`,val]):[[LABELS[k]||k,v]]);
  document.getElementById('summary').innerHTML=cards.map(([k,v])=>`<div class="card"><p class="role">${k}</p><div class="score" style="font-size:36px">${v}</div></div>`).join('');
- render('all');});
+ render('all');}).catch(()=>{ document.querySelector('#tbl tbody').innerHTML='<tr><td colspan="7">Couldn’t load the evaluation. Check your connection, then <a href="/eval">reload this page</a>.</td></tr>'; document.getElementById('eval-count').textContent='…'; });
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>render(b.dataset.filter));
 </script></body></html>

@@ -3,9 +3,12 @@
 <link rel="stylesheet" href="/styles.css"></head><body>
 <header><div class="logo">R</div><div><h1>RakshaVaani Voice Shield</h1><p>The scam-call interrogator · Twilio Conversation Relay</p></div><nav><a href="/" class="">Dashboard</a><a href="/verdict" class="active">Live verdict</a><a href="/history" class="">History</a><a href="/eval" class="">Eval</a><a href="/settings" class="">Settings</a><a href="/about" class="">About</a></nav></header>
 <main>
-<section class="hero"><h2>Live verdict feed</h2><p>One card per call, updating as the interrogation happens — verdict, risk score, matched pattern, the exact red flags quoted from the caller, and what to do next. Polls every two seconds. Dial the number on the Devpost page and keep this open.</p></section>
-<div id="feed" aria-live="polite"><p style="color:var(--muted)">Waiting for the first call… run the simulator on the dashboard, or dial the Twilio number once it is wired.</p></div></main>
-<footer><span>Founded by Mohammed Saque N</span><span>·</span><a href="https://rakshavaani.vercel.app">RakshaVaani</a><span>·</span><span>Scripted demo data only — no real victim audio</span><span>·</span><span>© 2026 Mohammed Saque N</span></footer>
+<div id="demo-notice" class="notice" hidden></div>
+<section class="hero"><h2>Live verdict feed</h2><p>One card per call, updating as the interrogation happens — verdict, risk score, matched pattern, the exact red flags quoted from the caller, and what to do next. New verdicts appear here automatically every two seconds.</p></section>
+<div id="feed" aria-live="polite"><p style="color:var(--muted)">No calls yet. <a href="/#simulator">Try the simulator on the dashboard</a> — play a sample scam call and watch its verdict appear here.</p>
+<p><a href="/#simulator"><button type="button">Try the simulator →</button></a></p></div></main>
+<footer><nav aria-label="Footer"><a href="/">Dashboard</a><a href="/verdict">Live verdict</a><a href="/history">History</a><a href="/eval">Eval</a><a href="/settings">Settings</a><a href="/about">About</a></nav><span>SAQUE</span><span>·</span><a href="https://rakshavaani.vercel.app">RakshaVaani</a><span>·</span><span>Scripted demo data only — no real victim audio</span><span>·</span><span>© 2026 SAQUE</span></footer>
+<script src="/site.js"></script>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LABEL={scam:'SCAM — hang up',suspicious:'SUSPICIOUS — verify independently',likely_genuine:'LIKELY GENUINE'};
@@ -22,9 +25,13 @@ function card(r,latest){const flags=(r.redFlags||[]).map(f=>`<li><strong>${esc(f
  ${(r.advice||[]).length?`<h4>What to do</h4><ul>${r.advice.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}
  ${(r.transcript||[]).length?`<details><summary>Caller transcript (${r.transcript.length} turns)</summary><ol>${r.transcript.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></details>`:''}
  </div>`}
+const EMPTY_HTML = document.getElementById('feed').innerHTML;
+let failed = false;
 async function load(){try{const rows=await(await fetch('/api/verdicts')).json();
- if(!rows.length)return;
+ if(!rows.length){ if (failed || !document.querySelector('#feed .verdict')) document.getElementById('feed').innerHTML = EMPTY_HTML; return; }
+ failed = false;
  document.getElementById('feed').innerHTML=rows.map((r,i)=>card(r,i===0)).join('');
-}catch(e){}}
+}catch(e){ failed = true;
+ document.getElementById('feed').innerHTML='<div class="error-box" role="alert"><strong>Couldn’t load the verdict feed.</strong> Check your connection, then <a href="/verdict">reload this page</a>.</div>';}}
 load();setInterval(load,2000);
 </script></body></html>

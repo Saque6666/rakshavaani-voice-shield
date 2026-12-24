@@ -53,7 +53,7 @@ test('server: pages, health, analyze, twiml guard, 404', async (t) => {
   const base = `http://127.0.0.1:${srv.address().port}`;
   for (const p of ['/', '/verdict', '/eval', '/about']) {
     const res = await fetch(base + p); assert.equal(res.status, 200, p);
-    assert.match(await res.text(), /Mohammed Saque N/);
+    assert.match(await res.text(), /© 2026 SAQUE/);
   }
   assert.equal((await (await fetch(base + '/api/health')).json()).ok, true);
   const r = await (await fetch(base + '/api/analyze', { method: 'POST', headers: {'content-type':'application/json'},

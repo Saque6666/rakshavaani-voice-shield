@@ -3,17 +3,21 @@
 <link rel="stylesheet" href="/styles.css"></head><body>
 <header><div class="logo">R</div><div><h1>RakshaVaani Voice Shield</h1><p>The scam-call interrogator · Twilio Conversation Relay</p></div><nav><a href="/">Dashboard</a><a href="/verdict">Live verdict</a><a href="/history" class="active">History</a><a href="/eval">Eval</a><a href="/settings">Settings</a><a href="/about">About</a></nav></header>
 <main>
-<section class="hero"><h2>Call history</h2><p>Every completed call — simulator, <code>/api/call</code>, or the phone line — is stored on this server (<code>data/calls.json</code>, newest first, capped at 200). Re-open any call to see its full trace, or export its report as JSON or Markdown.</p></section>
+<div id="storage-note" class="notice" hidden></div>
+<section class="hero"><h2>Call history</h2><p>Every completed call — simulator, <code>/api/call</code>, or the phone line — newest first, capped at 200. Re-open any call to see its full trace, or export its report as JSON or Markdown.</p></section>
 <div id="list"><p style="color:var(--muted)">Loading…</p></div>
 <div id="detail"></div></main>
-<footer><span>Founded by Mohammed Saque N</span><span>·</span><a href="https://rakshavaani.vercel.app">RakshaVaani</a><span>·</span><span>Scripted demo data only — no real victim audio</span><span>·</span><span>© 2026 Mohammed Saque N</span></footer>
+<footer><nav aria-label="Footer"><a href="/">Dashboard</a><a href="/verdict">Live verdict</a><a href="/history">History</a><a href="/eval">Eval</a><a href="/settings">Settings</a><a href="/about">About</a></nav><span>SAQUE</span><span>·</span><a href="https://rakshavaani.vercel.app">RakshaVaani</a><span>·</span><span>Scripted demo data only — no real victim audio</span><span>·</span><span>© 2026 SAQUE</span></footer>
+<script src="/site.js"></script>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LABEL={scam:'SCAM — hang up',suspicious:'SUSPICIOUS — verify independently',likely_genuine:'LIKELY GENUINE'};
-async function loadList(){const rows=await(await fetch('/api/calls')).json();
- if(!rows.length){document.getElementById('list').innerHTML='<p style="color:var(--muted)">No completed calls yet. Run the simulator on the dashboard, or POST <code>/api/call</code> — finished calls appear here.</p>';return;}
- document.getElementById('list').innerHTML=`<table><thead><tr><th>Call</th><th>Source</th><th>Started</th><th>Verdict</th><th>Score</th><th>Turns</th><th>Patterns</th><th></th></tr></thead><tbody>${
-  rows.map(r=>`<tr><td><code>${esc(r.id)}</code></td><td>${esc(r.source)}</td><td>${new Date(r.startedAt).toLocaleString()}</td><td class="${r.verdict==='scam'?'fail':r.verdict==='suspicious'?'':'pass'}">${LABEL[r.verdict]||esc(r.verdict)}</td><td>${r.score}</td><td>${r.turns}</td><td>${(r.patterns||[]).join(', ')||'—'}</td><td><button class="ghost" onclick="openCall('${esc(r.id)}')">Open</button></td></tr>`).join('')}</tbody></table>`;}
+async function loadList(){let rows;
+ try { rows = await (await fetch('/api/calls')).json(); }
+ catch (e) { document.getElementById('list').innerHTML = '<div class="error-box" role="alert"><strong>Couldn’t load history.</strong> Check your connection, then <a href="/history">reload this page</a>.</div>'; return; }
+ if(!rows.length){document.getElementById('list').innerHTML='<p style="color:var(--muted)">No completed calls yet. Finish a call in the simulator and it will appear here.</p><p><a href="/#simulator"><button type="button">Try the simulator →</button></a></p>';return;}
+ document.getElementById('list').innerHTML=`<div class="table-wrap"><table><thead><tr><th>Call</th><th>Source</th><th>Started</th><th>Verdict</th><th>Score</th><th>Turns</th><th>Patterns</th><th></th></tr></thead><tbody>${
+  rows.map(r=>`<tr><td><code>${esc(r.id)}</code></td><td>${esc(r.source)}</td><td>${new Date(r.startedAt).toLocaleString()}</td><td class="${r.verdict==='scam'?'fail':r.verdict==='suspicious'?'':'pass'}">${LABEL[r.verdict]||esc(r.verdict)}</td><td>${r.score}</td><td>${r.turns}</td><td>${(r.patterns||[]).join(', ')||'—'}</td><td><button class="ghost" onclick="openCall('${esc(r.id)}')">Open</button></td></tr>`).join('')}</tbody></table></div>`;}
 async function openCall(id){const r=await(await fetch('/api/calls/'+encodeURIComponent(id))).json();
  const trace=(r.turns||[]).map(t=>`<tr><td>${t.turn}</td><td>${esc(t.caller)}</td><td>${esc(t.say)}${t.question?`<br><span class="tag">Q ${esc(t.question.id)}${(t.question.reason||[]).length?' — because: '+esc(t.question.reason.join(', ')):''}</span>`:''}</td><td>${t.score}</td><td>${esc(t.verdict)}</td></tr>`).join('');
  const flags=(r.redFlags||[]).map(f=>`<li><strong>${esc(f.label)}</strong> <span class="weight">+${f.weight}</span><blockquote>“${esc(f.quote)}”</blockquote></li>`).join('');

@@ -1,10 +1,24 @@
 'use strict';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let sessionId = null;
-const chat = document.getElementById('chat'), input = document.getElementById('input'), result = document.getElementById('result');
+let lastText = '';
+let playing = false;
+const chat = document.getElementById('chat'), input = document.getElementById('input'),
+  result = document.getElementById('result'), status = document.getElementById('status'),
+  sendBtn = document.getElementById('send');
+const demoBtns = ['demo-scam', 'demo-genuine', 'demo-hindi', 'demo-police'].map(id => document.getElementById(id));
+const WELCOME = 'Hi — I’m Voice Shield. Paste what the caller just said, or tap “Play a scam call” below to watch me interrogate one. If it’s a scam, I’ll show you the exact words that prove it.';
 function bubble(who, text) { chat.insertAdjacentHTML('beforeend',
   `<div class="msg ${who}"><small>${who === 'caller' ? 'SUSPICIOUS CALLER' : 'VOICE SHIELD AGENT'}</small>${esc(text)}</div>`);
   chat.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+function welcome() { chat.innerHTML = `<div class="msg agent"><small>VOICE SHIELD AGENT</small>${esc(WELCOME)}</div>`; }
+function setBusy(busy) {
+  sendBtn.disabled = busy; sendBtn.textContent = busy ? 'Checking…' : 'Send caller turn';
+  const lock = busy || playing;
+  demoBtns.forEach(b => { b.disabled = lock; });
+  document.getElementById('cta-demo').disabled = lock;
+  document.getElementById('cta-genuine').disabled = lock;
+}
 const VERDICT_LABEL = { scam: 'SCAM — hang up', suspicious: 'SUSPICIOUS — verify independently', likely_genuine: 'LIKELY GENUINE' };
 function renderResult(r) {
   const flags = r.redFlags.map(f =>
@@ -22,16 +36,30 @@ function renderResult(r) {
     ${cues ? `<h4>Legitimacy cues — why this may be genuine</h4><ul class="flags cues">${cues}</ul>` : ''}
     ${(r.advice || []).length ? `<h4>What to do</h4><ul>${r.advice.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
     ${r.advisoryNote ? `<p>${esc(r.advisoryNote)}</p>` : ''}
-    ${r.done ? `<p><a href="/history">View this call in History →</a> (saved with its full trace and the settings it ran under)</p>` : ''}</div>`;
+    ${r.done ? `<p>✓ Verdict ready — saved to <a href="/history">History</a> with its full trace and the settings it ran under.</p>
+    <div class="row"><button type="button" id="try-again">Try another call</button>
+    <a href="/verdict"><button type="button" class="ghost">Watch it on Live verdict</button></a></div>` : ''}</div>`;
+  const again = document.getElementById('try-again');
+  if (again) again.onclick = () => { reset(); input.focus(); document.getElementById('simulator').scrollIntoView({ behavior: 'smooth' }); };
+  if (r.done) result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
-async function send(text) {
-  if (!text.trim()) return;
+function showError() {
+  status.innerHTML = `<div class="error-box" role="alert"><strong>Couldn’t reach the server.</strong> Your message wasn’t checked. Check your connection, then <button type="button" class="ghost" id="retry">try again</button>.</div>`;
+  document.getElementById('retry').onclick = () => { status.innerHTML = ''; send(lastText); };
+}
+async function send(text, opts = {}) {
+  if (!text.trim() || (sendBtn.disabled && !opts.force) || (playing && !opts.force)) return;
+  lastText = text;
   bubble('caller', text); input.value = '';
+  setBusy(true); status.textContent = 'Voice Shield is checking the caller’s story…';
   try {
-    const r = await (await fetch('/api/session', { method: 'POST', headers: {'content-type':'application/json'},
-      body: JSON.stringify({ sessionId, utterance: text }) })).json();
-    sessionId = r.sessionId; bubble('agent', r.say); renderResult(r);
-  } catch (e) { bubble('agent', 'Connection problem — please try again.'); }
+    const res = await fetch('/api/session', { method: 'POST', headers: {'content-type':'application/json'},
+      body: JSON.stringify({ sessionId, utterance: text }) });
+    if (!res.ok) throw new Error('server error ' + res.status);
+    const r = await res.json();
+    sessionId = r.sessionId; status.textContent = ''; bubble('agent', r.say); renderResult(r);
+  } catch (e) { status.textContent = ''; showError(); }
+  setBusy(false);
 }
 const SCRIPTS = {
   scam: ['This is the courier department. Your parcel is held at customs because illegal items were found in the package.',
@@ -47,12 +75,20 @@ const SCRIPTS = {
            'Please attend the station in person with photo ID to collect it. Your reference number is LST-66410.',
            'No payment is needed and we will never ask for bank codes. You can verify by calling the station number on the official website.'],
 };
-async function play(name) { reset(); for (const line of SCRIPTS[name]) { await send(line); await new Promise(r => setTimeout(r, 700)); } }
-function reset() { sessionId = null; chat.innerHTML = ''; result.innerHTML = ''; }
-document.getElementById('send').onclick = () => send(input.value);
+async function play(name) {
+  if (playing) return;
+  reset(); playing = true; setBusy(true);
+  status.textContent = 'Playing a sample call — the agent answers each line…';
+  for (const line of SCRIPTS[name]) { await send(line, { force: true }); await new Promise(r => setTimeout(r, 700)); }
+  playing = false; setBusy(false); status.textContent = '';
+}
+function reset() { sessionId = null; result.innerHTML = ''; status.innerHTML = ''; welcome(); }
+sendBtn.onclick = () => send(input.value);
 document.getElementById('demo-scam').onclick = () => play('scam');
 document.getElementById('demo-genuine').onclick = () => play('genuine');
 document.getElementById('demo-hindi').onclick = () => play('hindi');
 document.getElementById('demo-police').onclick = () => play('police');
 document.getElementById('reset').onclick = reset;
+document.getElementById('cta-demo').onclick = () => { document.getElementById('simulator').scrollIntoView({ behavior: 'smooth' }); play('scam'); };
+document.getElementById('cta-genuine').onclick = () => { document.getElementById('simulator').scrollIntoView({ behavior: 'smooth' }); play('genuine'); };
 input.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) send(input.value); });

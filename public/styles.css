@@ -41,3 +41,25 @@ footer a{color:var(--muted)}@media(max-width:640px){.score{font-size:40px}nav{ma
 details{margin-top:12px;color:var(--muted)}summary{cursor:pointer;color:var(--text);font-weight:700}
 button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media(max-width:640px){.msg{max-width:94%}.hero p{font-size:16px}}
+
+/* --- UX upgrade: clear call to action, honest limits, feedback states --- */
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 8px}
+.cta{font-size:17px;padding:16px 26px;border-radius:14px;min-height:52px}
+.cta-secondary{min-height:52px;padding:16px 22px;font-size:16px}
+.fineprint{font-size:14px !important}
+.notice{background:#2a2110;border:1px solid var(--accent);border-radius:14px;padding:14px 18px;line-height:1.55;margin:20px 0 0;color:var(--text)}
+.notice a{color:var(--accent)}
+.field-label{display:block;font-weight:800;margin:14px 0 6px}
+.hint{color:var(--muted);font-size:13px;margin:6px 0 0}
+.error-box{background:#2b1220;border:1px solid var(--red);border-radius:14px;padding:14px 18px;line-height:1.55;margin-top:14px}
+.error-box a{color:var(--text)}
+button:disabled{opacity:.55;cursor:not-allowed}
+button{min-height:44px}
+.table-wrap{overflow-x:auto;border-radius:14px}
+.table-wrap table{border-radius:0}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+footer nav a{color:var(--muted)}
+.back-link{margin:8px 0 4px}
+.back-link a{color:var(--accent)}
+#status{margin-top:12px;color:var(--muted)}
+#status:empty{display:none}

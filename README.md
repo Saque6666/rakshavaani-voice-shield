@@ -3,6 +3,13 @@
 **Twilio Voice AI Hackathon · Track 1: The Voice AI Agent**
 Founded by **Mohammed Saque N** · Built on [RakshaVaani](https://rakshavaani.vercel.app)
 
+**Live demo:** https://rakshavaani-voice-shield.vercel.app — the full HTTP app
+(simulator, `POST /api/call`, taxonomy, eval, settings, history). Honest
+limits of that deployment: no live phone line (the Conversation Relay
+WebSocket cannot run on Vercel serverless) and history/settings are
+per-instance only, not persistent across requests — see `docs/VERCEL.md`.
+Run `node src/server.js` locally for the full platform with Relay + persistence.
+
 Most voice agents take orders. This one cross-examines. You call the number,
 describe or replay what a suspicious caller said, and a three-agent crew
 interrogates the story in real time — then delivers a spoken verdict

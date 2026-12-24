@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settings — RakshaVaani Voice Shield</title><meta name="description" content="Persistent settings for the Voice Shield crew: language, strictness and verdict thresholds.">
+<link rel="stylesheet" href="/styles.css">
+<style>
+label{display:block;margin:16px 0 4px;font-weight:700}
+input[type=number],select{width:100%;max-width:320px;background:#0d1330;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}
+input[type=checkbox]{width:18px;height:18px}
+.help{color:var(--muted);font-size:14px;line-height:1.55;margin:4px 0 0}
+</style></head><body>
+<header><div class="logo">R</div><div><h1>RakshaVaani Voice Shield</h1><p>The scam-call interrogator · Twilio Conversation Relay</p></div><nav><a href="/">Dashboard</a><a href="/verdict">Live verdict</a><a href="/history">History</a><a href="/eval">Eval</a><a href="/settings" class="active">Settings</a><a href="/about">About</a></nav></header>
+<main>
+<section class="hero"><h2>Settings</h2><p>Saved on the server (<code>data/settings.json</code>) and applied to every new call — simulator, <code>/api/call</code>, and the phone line. Changing a setting never rewrites past calls; each call report keeps the settings it ran under.</p></section>
+<section class="card">
+<label for="language">Conversation Relay language</label>
+<select id="language"><option value="en-US">English (US) — en-US</option><option value="en-GB">English (UK) — en-GB</option><option value="en-IN">English (India) — en-IN</option><option value="hi-IN">Hindi — hi-IN</option><option value="es-ES">Spanish — es-ES</option></select>
+<p class="help">Sets the speech-to-text / text-to-speech language for the phone line and TwiML. The rule crew itself matches romanised Hindi/Tamil/Spanish keywords in any language; this setting does not translate it.</p>
+
+<label for="strictness">Strictness preset</label>
+<select id="strictness"><option value="lenient">Lenient — scam ≥ 70, suspicious ≥ 45</option><option value="standard">Standard — scam ≥ 60, suspicious ≥ 35</option><option value="strict">Strict — scam ≥ 50, suspicious ≥ 30</option><option value="custom">Custom thresholds below</option></select>
+<p class="help">A preset moves both verdict thresholds at once. Editing a threshold by hand switches strictness to Custom.</p>
+
+<label for="scamThreshold">Scam threshold (score ≥ this = “scam”)</label>
+<input type="number" id="scamThreshold" min="0" max="100" step="1">
+<label for="suspiciousThreshold">Suspicious threshold (score ≥ this = “suspicious”)</label>
+<input type="number" id="suspiciousThreshold" min="0" max="100" step="1">
+<p class="help">Scam threshold must stay above the suspicious threshold. Defaults 60 / 35 — the values the 60-call scripted eval was run under.</p>
+
+<label for="maxTurns">Max interrogation turns before a verdict</label>
+<input type="number" id="maxTurns" min="1" max="10" step="1">
+<p class="help">The crew verdicts early when confident (scam, or 3 turns with a stable “likely genuine”). This caps how long an ambiguous call is interrogated. Default 5.</p>
+
+<label><input type="checkbox" id="llmEnabled"> Allow the optional LLM advisory note</label>
+<p class="help">When on and an LLM key is configured, the agent adds a plain-language advisory note. It can never change the score or verdict. Off means fully deterministic, no API call at all.</p>
+
+<div class="row"><button id="save">Save settings</button><button class="ghost" id="reset">Reset to defaults</button></div>
+<p id="status" aria-live="polite" style="color:var(--muted)"></p>
+</section>
+<section class="card"><h3>How settings are used</h3><p style="color:var(--muted);line-height:1.6">Every call record in <a href="/history">History</a> stores the settings snapshot it ran under, so a verdict can always be reproduced. The phone line reads settings live at call setup; <code>RELAY_LANGUAGE</code> in the environment still wins over the language setting above, so a deployed host can pin it.</p></section></main>
+<footer><span>Founded by Mohammed Saque N</span><span>·</span><a href="https://rakshavaani.vercel.app">RakshaVaani</a><span>·</span><span>Scripted demo data only — no real victim audio</span><span>·</span><span>© 2026 Mohammed Saque N</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+const PRESETS={lenient:{scamThreshold:70,suspiciousThreshold:45},standard:{scamThreshold:60,suspiciousThreshold:35},strict:{scamThreshold:50,suspiciousThreshold:30}};
+async function load(){const s=await(await fetch('/api/settings')).json();
+ $('language').value=s.language;$('strictness').value=s.strictness;
+ $('scamThreshold').value=s.scamThreshold;$('suspiciousThreshold').value=s.suspiciousThreshold;
+ $('maxTurns').value=s.maxTurns;$('llmEnabled').checked=!!s.llmEnabled;}
+$('strictness').onchange=()=>{const p=PRESETS[$('strictness').value];if(p){$('scamThreshold').value=p.scamThreshold;$('suspiciousThreshold').value=p.suspiciousThreshold;}};
+$('scamThreshold').onchange=$('suspiciousThreshold').onchange=()=>{$('strictness').value='custom';};
+$('save').onclick=async()=>{
+ const body={language:$('language').value,strictness:$('strictness').value,
+  scamThreshold:Number($('scamThreshold').value),suspiciousThreshold:Number($('suspiciousThreshold').value),
+  maxTurns:Number($('maxTurns').value),llmEnabled:$('llmEnabled').checked};
+ const r=await fetch('/api/settings',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+ if(!r.ok){const e=await r.json();$('status').textContent='Not saved: '+(e.details||e.error).join('; ');return;}
+ $('status').textContent='Saved — applies to every new call.';load();};
+$('reset').onclick=async()=>{
+ const r=await fetch('/api/settings',{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({language:'en-US',strictness:'standard',scamThreshold:60,suspiciousThreshold:35,maxTurns:5,llmEnabled:true})});
+ $('status').textContent=r.ok?'Reset to defaults.':'Reset failed.';load();};
+load();
+</script></body></html>

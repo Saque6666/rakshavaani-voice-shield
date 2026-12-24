@@ -2,7 +2,7 @@
 const fs = require('node:fs'); const path = require('node:path');
 const { analyse } = require('../src/crew');
 /**
- * Scripted-call eval (currently 48 calls: 24 scam, 24 genuine).
+ * Scripted-call eval (currently 60 calls: 30 scam, 30 genuine).
  * English plus romanised Hindi/Tamil/Spanish samples; hard negatives include
  * a genuine bank fraud alert, urgent airline rebooking, a police
  * lost-property call, and genuine multilingual bank alerts.
@@ -48,8 +48,11 @@ if (require.main === module) {
     console.log('\n' + JSON.stringify(summary, null, 2));
     const flat = Object.entries(summary).flatMap(([k, v]) =>
       v && typeof v === 'object' ? Object.entries(v).map(([lang, val]) => [`${k} (${lang})`, val]) : [[k, v]]);
+    const multiScam = rows.filter(r => r.label === 'scam' && r.language !== 'en').length;
+    const multiGenuine = rows.filter(r => r.label === 'genuine' && r.language !== 'en').length;
+    const nScam = rows.filter(r => r.label === 'scam').length, nGenuine = rows.filter(r => r.label === 'genuine').length;
     const md = [`# Eval results — ${rows.length} scripted calls`, '', `Generated: ${generatedAt} by \`node eval/run-eval.js\`.`, '',
-      '24 scripted scam calls and 24 scripted genuine calls. English plus romanised Hindi, Tamil and Spanish samples (6 scam, 3 genuine). Hard negatives include a genuine bank fraud alert, urgent airline rebooking, a police lost-property call, cash-on-delivery, and genuine multilingual bank alerts that mention OTPs only to say "never share".', '',
+      `${nScam} scripted scam calls and ${nGenuine} scripted genuine calls. English plus romanised Hindi, Tamil and Spanish samples (${multiScam} scam, ${multiGenuine} genuine). Hard negatives include a genuine bank fraud alert, urgent airline rebooking, a police lost-property call, cash-on-delivery, and genuine multilingual bank alerts that mention OTPs only to say "never share".`, '',
       '| Metric | Result |', '|---|---|',
       ...flat.map(([k, v]) => `| ${k} | ${v} |`), '',
       '| ID | Label | Language | Pattern | Verdict | Score | Strict pass | Top red flags / legitimacy cues |', '|---|---|---|---|---|---|---|---|',

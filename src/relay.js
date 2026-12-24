@@ -11,20 +11,21 @@ const { CallSession } = require('./crew');
  * handleRelayMessage is pure/testable; server.js owns the socket framing.
  * onVerdict(sessionId, result) lets the live verdict page update mid-call.
  */
-function createRelayHandler({ onVerdict } = {}) {
+function createRelayHandler({ onVerdict, loadSettings } = {}) {
   const sessions = new Map();
+  const settingsOf = () => { try { return (loadSettings || require('./settings').load)(); } catch { return {}; } };
   return async function handle(msg) {
     if (!msg || typeof msg.type !== 'string') return [];
     switch (msg.type) {
       case 'setup': {
-        const s = new CallSession(msg.callSid || `call-${Date.now()}`);
+        const s = new CallSession(msg.callSid || `call-${Date.now()}`, settingsOf());
         s.from = msg.from || null; s.to = msg.to || null;
         sessions.set(s.id, s);
         return []; // welcomeGreeting in TwiML already spoke; don't double-greet
       }
       case 'prompt': {
         if (msg.last === false) return []; // partial transcript; wait for final
-        const s = sessions.get(msg.callSid) || [...sessions.values()].at(-1) || new CallSession('relay');
+        const s = sessions.get(msg.callSid) || [...sessions.values()].at(-1) || new CallSession('relay', settingsOf());
         sessions.set(s.id, s);
         const r = await s.hear(msg.voicePrompt || '', { withLlm: true });
         if (onVerdict) onVerdict(s.id, r);

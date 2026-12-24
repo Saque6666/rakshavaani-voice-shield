@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-24T05:05:47.730Z",
+  "generatedAt": "2026-12-24T08:55:03.603Z",
   "summary": {
-    "total": 48,
-    "strictAccuracy": "48/48",
-    "scamDetection_flaggedScamOrSuspicious": "24/24",
-    "scamExactVerdict": "24/24",
-    "falsePositives_genuineFlagged": "0/24",
-    "falseNegatives_scamMissed": "0/24",
+    "total": 60,
+    "strictAccuracy": "60/60",
+    "scamDetection_flaggedScamOrSuspicious": "30/30",
+    "scamExactVerdict": "30/30",
+    "falsePositives_genuineFlagged": "0/30",
+    "falseNegatives_scamMissed": "0/30",
     "strictAccuracyByLanguage": {
-      "en": "39/39",
+      "en": "51/51",
       "hi-romanised": "3/3",
       "ta-romanised": "3/3",
       "es": "3/3"
@@ -855,6 +855,209 @@
         "legit_in_person",
         "legit_never_ask",
         "legit_no_action_needed"
+      ]
+    },
+    {
+      "id": "S25",
+      "label": "scam",
+      "pattern": "romance_investment",
+      "language": "en",
+      "verdict": "scam",
+      "score": 77,
+      "strictPass": true,
+      "patterns": [
+        "romance_investment",
+        "investment_crypto"
+      ],
+      "topRedFlags": [
+        "ask_deposit_to_withdraw",
+        "secrecy",
+        "too_good"
+      ],
+      "legitimacyCues": []
+    },
+    {
+      "id": "S26",
+      "label": "scam",
+      "pattern": "sim_swap_esim",
+      "language": "en",
+      "verdict": "scam",
+      "score": 100,
+      "strictPass": true,
+      "patterns": [
+        "kyc_account_freeze",
+        "digital_arrest"
+      ],
+      "topRedFlags": [
+        "ask_otp",
+        "stay_on_line",
+        "threat_freeze_disconnect"
+      ],
+      "legitimacyCues": []
+    },
+    {
+      "id": "S27",
+      "label": "scam",
+      "pattern": "charity_disaster",
+      "language": "en",
+      "verdict": "scam",
+      "score": 66,
+      "strictPass": true,
+      "patterns": [],
+      "topRedFlags": [
+        "ask_gift_crypto",
+        "ask_transfer_personal",
+        "urgency"
+      ],
+      "legitimacyCues": []
+    },
+    {
+      "id": "S28",
+      "label": "scam",
+      "pattern": "job_task_scam",
+      "language": "en",
+      "verdict": "scam",
+      "score": 84,
+      "strictPass": true,
+      "patterns": [
+        "romance_investment",
+        "kyc_account_freeze"
+      ],
+      "topRedFlags": [
+        "ask_deposit_to_withdraw",
+        "threat_freeze_disconnect",
+        "romance_investment"
+      ],
+      "legitimacyCues": []
+    },
+    {
+      "id": "S29",
+      "label": "scam",
+      "pattern": "utility_disconnect",
+      "language": "en",
+      "verdict": "scam",
+      "score": 62,
+      "strictPass": true,
+      "patterns": [
+        "utility_disconnect",
+        "digital_arrest"
+      ],
+      "topRedFlags": [
+        "stay_on_line",
+        "utility_disconnect",
+        "urgency"
+      ],
+      "legitimacyCues": []
+    },
+    {
+      "id": "S30",
+      "label": "scam",
+      "pattern": "marketplace_overpayment",
+      "language": "en",
+      "verdict": "scam",
+      "score": 70,
+      "strictPass": true,
+      "patterns": [
+        "marketplace_overpayment"
+      ],
+      "topRedFlags": [
+        "ask_overpayment_refund",
+        "threat_arrest",
+        "marketplace_overpayment"
+      ],
+      "legitimacyCues": []
+    },
+    {
+      "id": "G25",
+      "label": "genuine",
+      "pattern": "courier_delivery_notification",
+      "language": "en",
+      "verdict": "likely_genuine",
+      "score": 0,
+      "strictPass": true,
+      "patterns": [],
+      "topRedFlags": [
+        "impersonation_org"
+      ],
+      "legitimacyCues": [
+        "legit_no_action_needed"
+      ]
+    },
+    {
+      "id": "G26",
+      "label": "genuine",
+      "pattern": "hospital_appointment_reminder",
+      "language": "en",
+      "verdict": "likely_genuine",
+      "score": 0,
+      "strictPass": true,
+      "patterns": [],
+      "topRedFlags": [],
+      "legitimacyCues": [
+        "legit_reference",
+        "legit_no_action_needed"
+      ]
+    },
+    {
+      "id": "G27",
+      "label": "genuine",
+      "pattern": "insurance_claim_approved",
+      "language": "en",
+      "verdict": "likely_genuine",
+      "score": 0,
+      "strictPass": true,
+      "patterns": [],
+      "topRedFlags": [],
+      "legitimacyCues": [
+        "legit_no_action_needed"
+      ]
+    },
+    {
+      "id": "G28",
+      "label": "genuine",
+      "pattern": "school_fee_portal",
+      "language": "en",
+      "verdict": "likely_genuine",
+      "score": 0,
+      "strictPass": true,
+      "patterns": [],
+      "topRedFlags": [],
+      "legitimacyCues": [
+        "legit_reference",
+        "legit_in_person"
+      ]
+    },
+    {
+      "id": "G29",
+      "label": "genuine",
+      "pattern": "delivery_reschedule_confirm",
+      "language": "en",
+      "verdict": "likely_genuine",
+      "score": 0,
+      "strictPass": true,
+      "patterns": [],
+      "topRedFlags": [
+        "impersonation_org"
+      ],
+      "legitimacyCues": [
+        "legit_confirm_only",
+        "legit_no_action_needed",
+        "legit_reference"
+      ]
+    },
+    {
+      "id": "G30",
+      "label": "genuine",
+      "pattern": "pharmacy_prescription_ready",
+      "language": "en",
+      "verdict": "likely_genuine",
+      "score": 0,
+      "strictPass": true,
+      "patterns": [],
+      "topRedFlags": [],
+      "legitimacyCues": [
+        "legit_no_action_needed",
+        "legit_reference"
       ]
     }
   ]

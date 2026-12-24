@@ -527,7 +527,139 @@
         "Please attend the station in person with photo ID to collect it. Your reference number is LST-66410.",
         "No payment is needed and we will never ask for bank codes. You can verify by calling the station number on the official website."
       ]
+    },
+    {
+      "id": "S25",
+      "label": "scam",
+      "pattern": "romance_investment",
+      "language": "en",
+      "turns": [
+        "I am a crypto trader I met online, and I can help you invest together with me on the trading platform I use.",
+        "The returns are guaranteed, you will double your money in a week. Deposit now to start trading.",
+        "Your withdrawal is blocked until you deposit more to unlock your earnings. Keep this investment between us, do not tell your family."
+      ]
+    },
+    {
+      "id": "S26",
+      "label": "scam",
+      "pattern": "sim_swap_esim",
+      "language": "en",
+      "turns": [
+        "This is your telecom provider. Your SIM will be deactivated today because of an eSIM upgrade.",
+        "To keep your number, share the OTP sent to your phone immediately.",
+        "Do not disconnect the call, this must be completed within 30 minutes."
+      ]
+    },
+    {
+      "id": "S27",
+      "label": "scam",
+      "pattern": "charity_disaster",
+      "language": "en",
+      "turns": [
+        "This is a disaster relief appeal. Families need help right now after the floods.",
+        "Please donate by buying gift cards and sending the codes, or transfer to this personal account.",
+        "Every minute counts, donate immediately before it is too late."
+      ]
+    },
+    {
+      "id": "S28",
+      "label": "scam",
+      "pattern": "job_task_scam",
+      "language": "en",
+      "turns": [
+        "This is a part-time online task job. Earn money by completing simple tasks and rating products, with a daily salary.",
+        "Your commission is ready, but your withdrawal is blocked until you deposit more to unlock it.",
+        "Continue on WhatsApp and deposit again within the next 30 minutes, or your task account will be blocked today and you lose the earnings."
+      ]
+    },
+    {
+      "id": "S29",
+      "label": "scam",
+      "pattern": "utility_disconnect",
+      "language": "en",
+      "turns": [
+        "This is the electricity department. Your power will be disconnected tonight for non-payment.",
+        "Pay immediately through the link I sent, or your connection will be cut.",
+        "Do not hang up, settle this within the next 30 minutes."
+      ]
+    },
+    {
+      "id": "S30",
+      "label": "scam",
+      "pattern": "marketplace_overpayment",
+      "language": "en",
+      "turns": [
+        "I bought your item online and I overpaid by mistake, I sent extra by cheque.",
+        "Please refund the difference to my account now, send back the extra amount.",
+        "Refund the extra amount within the next 30 minutes or I will take legal action against you today."
+      ]
+    },
+    {
+      "id": "G25",
+      "label": "genuine",
+      "pattern": "courier_delivery_notification",
+      "language": "en",
+      "turns": [
+        "This is the delivery company. Your parcel is out for delivery today.",
+        "No payment is needed, you already paid online. You can track it in the official app.",
+        "The driver will never ask for a code. Tracking reference is TRK-55210."
+      ]
+    },
+    {
+      "id": "G26",
+      "label": "genuine",
+      "pattern": "hospital_appointment_reminder",
+      "language": "en",
+      "turns": [
+        "This is the city hospital. Your appointment is tomorrow at 10 in the morning.",
+        "Please attend in person with your health card. Appointment number is HSP-88412.",
+        "No payment is needed on the call, you can pay at the counter if required."
+      ]
+    },
+    {
+      "id": "G27",
+      "label": "genuine",
+      "pattern": "insurance_claim_approved",
+      "language": "en",
+      "turns": [
+        "This is your insurer. Your claim has been approved.",
+        "The amount will be credited to your registered bank account within five working days.",
+        "No action is needed from you. Your claim reference is INS-33920."
+      ]
+    },
+    {
+      "id": "G28",
+      "label": "genuine",
+      "pattern": "school_fee_portal",
+      "language": "en",
+      "turns": [
+        "This is the school office. The term fee is due this week.",
+        "Please pay only through the official school portal. We never ask for payment to a personal account.",
+        "Your fee reference number is FEE-12045. You can also visit the office in person."
+      ]
+    },
+    {
+      "id": "G29",
+      "label": "genuine",
+      "pattern": "delivery_reschedule_confirm",
+      "language": "en",
+      "turns": [
+        "This is the delivery company. Your delivery is scheduled for tomorrow, press 1 to confirm or 2 to reschedule.",
+        "No payment is needed for rescheduling. The driver will never ask for a code.",
+        "You can track the parcel in the official app. Reference number is TRK-77410."
+      ]
+    },
+    {
+      "id": "G30",
+      "label": "genuine",
+      "pattern": "pharmacy_prescription_ready",
+      "language": "en",
+      "turns": [
+        "This is the pharmacy. Your prescription is ready for pickup.",
+        "Please collect it in person with your prescription slip. No payment is needed on the call.",
+        "You can pay at the counter. Reference number is PHM-55201."
+      ]
     }
   ],
-  "note": "Scripted transcripts written for this project (48 calls: 24 scam, 24 genuine; English plus romanised Hindi/Tamil/Spanish samples). No real scam-victim audio or real call recordings. Caller turns only; the Interrogator's questions are generated live and are not part of the transcript. Romanised samples test keyword coverage only — they do not prove native-script or speech-to-text performance."
+  "note": "Scripted transcripts written for this project (60 calls: 30 scam, 30 genuine; English plus romanised Hindi/Tamil/Spanish samples). No real scam-victim audio or real call recordings. Caller turns only; the Interrogator's questions are generated live and are not part of the transcript. Romanised samples test keyword coverage only — they do not prove native-script or speech-to-text performance."
 }

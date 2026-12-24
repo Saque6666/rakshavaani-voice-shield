@@ -21,7 +21,8 @@ function renderResult(r) {
     ${flags ? `<h4>Red flags — quoted from the caller</h4><ul class="flags">${flags}</ul>` : '<p>No red flags yet.</p>'}
     ${cues ? `<h4>Legitimacy cues — why this may be genuine</h4><ul class="flags cues">${cues}</ul>` : ''}
     ${(r.advice || []).length ? `<h4>What to do</h4><ul>${r.advice.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
-    ${r.advisoryNote ? `<p>${esc(r.advisoryNote)}</p>` : ''}</div>`;
+    ${r.advisoryNote ? `<p>${esc(r.advisoryNote)}</p>` : ''}
+    ${r.done ? `<p><a href="/history">View this call in History →</a> (saved with its full trace and the settings it ran under)</p>` : ''}</div>`;
 }
 async function send(text) {
   if (!text.trim()) return;

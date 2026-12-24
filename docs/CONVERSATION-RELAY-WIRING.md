@@ -10,10 +10,18 @@ stay live and free for judges until judging ends.
 ## Phase 0 — before touching Twilio (any time)
 
 1. Run locally: `node src/server.js`, open `http://localhost:8080`.
-2. `node --test` (27 tests) and `node eval/run-eval.js` (48 scripted calls)
+2. `node --test` (35 tests) and `node eval/run-eval.js` (60 scripted calls)
    must be green. Read `eval/RESULTS.md` — scripted eval, honest limits.
 3. Try the dashboard scripts: scam, genuine bank alert, Hindi (romanised)
    scam, genuine police call. Keep `/verdict` open in a second tab.
+4. Try the end-to-end flow without Twilio: `POST /api/call` with
+   `{"script":"S01"}` returns the finished call with its per-turn trace;
+   re-open it at `/history` and export its Markdown report. Change
+   strictness at `/settings` and re-run the same script to see the
+   thresholds move the verdict. The mock-Twilio test
+   (`node --test test/end-to-end.test.js`) proves the Relay protocol
+   end-to-end over a real WebSocket with no account — see "Protocol
+   reference" below.
 
 ## Phase 1 — register + promo code (from 5 Jan, fulfilment resumes)
 
@@ -48,7 +56,11 @@ stay live and free for judges until judging ends.
     - `curl https://<your-host>/api/health` → `{"ok":true,...,"twilioConfigured":true}`
     - `curl https://<your-host>/twiml` → XML containing
       `<Connect><ConversationRelay url="wss://<your-host>/relay" .../></Connect>`
-    - Open `https://<your-host>/`, `/verdict`, `/eval`, `/about` — all 200.
+    - `curl https://<your-host>/api/settings` → current language/strictness/thresholds
+    - Open `https://<your-host>/`, `/verdict`, `/history`, `/settings`, `/eval`, `/about` — all 200.
+    - `curl -X POST https://<your-host>/api/call -d '{"script":"S01"}'` → a finished
+      `scam` record with its trace, also visible at `/history` — this proves
+      the deployed crew, settings and history work before any phone call.
 
 ## Phase 3 — upgrade + number **[Ace: payment details]**
 
@@ -123,3 +135,11 @@ stay live and free for judges until judging ends.
   final verdict. Unknown messages are ignored, never crash the call.
 - Implementation: `src/twiml.js`, `src/relay.js`, `src/ws.js` (RFC 6455
   framing in-repo — zero npm dependencies).
+- **Verified without Twilio:** `test/end-to-end.test.js` runs a mock-Twilio
+  client (raw TCP, real handshake, masked frames) against a live server:
+  `setup` → partial `prompt` (ignored) → scam turn 1 (callback question
+  spoken) → scam turn 2 (spoken verdict + `end` with `handoffData`), then
+  asserts the call in the live feed, in persisted history, and in its
+  Markdown export. What it does **not** prove: real Twilio speech-to-text
+  quality, real phone audio/latency, or the number's international
+  reachability — those need Phase 4 on the real number.

@@ -1,18 +1,18 @@
-# Eval results — 48 scripted calls
+# Eval results — 60 scripted calls
 
-Generated: 2026-12-24T05:05:47.730Z by `node eval/run-eval.js`.
+Generated: 2026-12-24T08:55:03.603Z by `node eval/run-eval.js`.
 
-24 scripted scam calls and 24 scripted genuine calls. English plus romanised Hindi, Tamil and Spanish samples (6 scam, 3 genuine). Hard negatives include a genuine bank fraud alert, urgent airline rebooking, a police lost-property call, cash-on-delivery, and genuine multilingual bank alerts that mention OTPs only to say "never share".
+30 scripted scam calls and 30 scripted genuine calls. English plus romanised Hindi, Tamil and Spanish samples (6 scam, 3 genuine). Hard negatives include a genuine bank fraud alert, urgent airline rebooking, a police lost-property call, cash-on-delivery, and genuine multilingual bank alerts that mention OTPs only to say "never share".
 
 | Metric | Result |
 |---|---|
-| total | 48 |
-| strictAccuracy | 48/48 |
-| scamDetection_flaggedScamOrSuspicious | 24/24 |
-| scamExactVerdict | 24/24 |
-| falsePositives_genuineFlagged | 0/24 |
-| falseNegatives_scamMissed | 0/24 |
-| strictAccuracyByLanguage (en) | 39/39 |
+| total | 60 |
+| strictAccuracy | 60/60 |
+| scamDetection_flaggedScamOrSuspicious | 30/30 |
+| scamExactVerdict | 30/30 |
+| falsePositives_genuineFlagged | 0/30 |
+| falseNegatives_scamMissed | 0/30 |
+| strictAccuracyByLanguage (en) | 51/51 |
 | strictAccuracyByLanguage (hi-romanised) | 3/3 |
 | strictAccuracyByLanguage (ta-romanised) | 3/3 |
 | strictAccuracyByLanguage (es) | 3/3 |
@@ -67,5 +67,17 @@ Generated: 2026-12-24T05:05:47.730Z by `node eval/run-eval.js`.
 | G22 | genuine | ta-romanised | appointment_tamil_romanised | likely_genuine | 0 | yes | legit_reference, legit_no_action_needed |
 | G23 | genuine | es | bank_alert_spanish | likely_genuine | 0 | yes | legit_never_ask, legit_no_action_needed, legit_hangup_verify |
 | G24 | genuine | en | police_lost_property_hard_negative | likely_genuine | 0 | yes | legit_reference, legit_in_person, legit_never_ask, legit_no_action_needed |
+| S25 | scam | en | romance_investment | scam | 77 | yes | ask_deposit_to_withdraw, secrecy, too_good |
+| S26 | scam | en | sim_swap_esim | scam | 100 | yes | ask_otp, stay_on_line, threat_freeze_disconnect |
+| S27 | scam | en | charity_disaster | scam | 66 | yes | ask_gift_crypto, ask_transfer_personal, urgency |
+| S28 | scam | en | job_task_scam | scam | 84 | yes | ask_deposit_to_withdraw, threat_freeze_disconnect, romance_investment |
+| S29 | scam | en | utility_disconnect | scam | 62 | yes | stay_on_line, utility_disconnect, urgency |
+| S30 | scam | en | marketplace_overpayment | scam | 70 | yes | ask_overpayment_refund, threat_arrest, marketplace_overpayment |
+| G25 | genuine | en | courier_delivery_notification | likely_genuine | 0 | yes | legit_no_action_needed |
+| G26 | genuine | en | hospital_appointment_reminder | likely_genuine | 0 | yes | legit_reference, legit_no_action_needed |
+| G27 | genuine | en | insurance_claim_approved | likely_genuine | 0 | yes | legit_no_action_needed |
+| G28 | genuine | en | school_fee_portal | likely_genuine | 0 | yes | legit_reference, legit_in_person |
+| G29 | genuine | en | delivery_reschedule_confirm | likely_genuine | 0 | yes | legit_confirm_only, legit_no_action_needed, legit_reference |
+| G30 | genuine | en | pharmacy_prescription_ready | likely_genuine | 0 | yes | legit_no_action_needed, legit_reference |
 
 **Limits, stated plainly:** transcripts are scripted and written by the project author against the same taxonomy the detector uses. Multilingual samples are romanised text, not native script and not speech-to-text output, so they test keyword coverage only. This proves the crew implements the taxonomy correctly and does not false-flag the hard negatives in this set; it is **not** field accuracy on real calls. Real-world performance needs consented, labelled call data, native-script and ASR-noise testing, and adversarial paraphrases the author did not write.

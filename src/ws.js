@@ -60,6 +60,7 @@ function upgrade(req, socket, onMessage) {
     }
   });
   socket.on('error', () => socket.destroy());
+  socket.on('end', () => socket.end()); // peer half-closed: answer with FIN so no socket leaks after a call
   return send;
 }
 module.exports = { acceptKey, encodeFrame, FrameDecoder, upgrade };

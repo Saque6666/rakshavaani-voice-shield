@@ -26,7 +26,13 @@ three-agent crew works the call in real time:
   threaten, or flee, and each reaction is scored.
 - **Auditor** delivers a spoken verdict — scam / suspicious / likely genuine —
   with a 0–100 risk score where every point traces to a quoted red flag.
-A live web page shows verdict, pattern, and red flags as the call happens.
+A live web page shows verdict, pattern, and red flags as the call happens —
+and every finished call is saved to history (`/history`) with its full
+turn-by-turn trace and a JSON/Markdown report export. Settings persist on
+the server (`/settings`): Relay language, strictness preset (lenient /
+standard / strict) or custom verdict thresholds, max interrogation turns,
+and the LLM advisory-note toggle — each call record keeps the settings it
+ran under, so any verdict can be reproduced.
 
 It recognises 18 international scam patterns: fake courier/customs, KYC
 account-freeze, fake bank fraud department, instant-payment refund tricks
@@ -49,19 +55,26 @@ is deterministic Node.js with zero dependencies — WebSocket framing included �
 so the verdict is fast, explainable, and identical every time. An optional
 OpenAI-compatible LLM hook adds a plain-language advisory note but can never
 override the verdict. Multi-page live site: dashboard with a turn-by-turn
-simulator running the identical crew, live verdict feed, eval page, about.
+simulator running the identical crew, live verdict feed, call history with
+trace and report export, persistent settings, eval page, about. A full
+simulated call runs through `POST /api/call` (script id or raw turns) and
+returns the finished record with its per-turn trace. The Relay protocol is
+covered end-to-end in the test suite by a mock-Twilio WebSocket client
+(`test/end-to-end.test.js`) that speaks real frames to `/relay` — no Twilio
+account needed to verify the wiring.
 
 ## Evaluation
-48 scripted calls (24 scam, 24 genuine; English plus romanised Hindi, Tamil
+60 scripted calls (30 scam, 30 genuine; English plus romanised Hindi, Tamil
 and Spanish — including hard negatives: a genuine bank fraud alert, urgent
 airline rebooking, a police lost-property call, and genuine multilingual
-alerts that mention OTPs only to say "never share"). Strict accuracy 48/48,
-scam detection 24/24, false positives 0/24, false negatives 0/24. Stated
+alerts that mention OTPs only to say "never share"). Strict accuracy 60/60,
+scam detection 30/30, false positives 0/30, false negatives 0/30. Stated
 plainly: transcripts are scripted and author-written against the same
 taxonomy, and multilingual samples are romanised text, not native script or
 speech-to-text output — so this validates the implementation, not field
-accuracy. No real victim audio is used anywhere. 27 automated tests pass
-(`node --test`).
+accuracy. No real victim audio is used anywhere. 35 automated tests pass
+(`node --test`), including a mock-Twilio Conversation Relay end-to-end test
+over a real WebSocket.
 
 ## Challenges
 Not false-flagging legitimate callers was the hard part: a real bank fraud
@@ -105,7 +118,9 @@ pages, and eval in this repo are new work built during the submission period.
    false-positive test.
 3. Watch [LIVE URL]/verdict during the call (one card per call, quoted red
    flags); try the web simulator at [LIVE URL]/ (scam, genuine, Hindi
-   romanised and police presets) and the 48-call eval table at
-   [LIVE URL]/eval.
+   romanised and police presets) and the 60-call eval table at
+   [LIVE URL]/eval. Re-open any finished call at [LIVE URL]/history and
+   export its report; change verdict thresholds at [LIVE URL]/settings and
+   watch the same script score differently.
 4. Interrupt the agent mid-sentence and stay silent once — turn-taking
    should recover gracefully.

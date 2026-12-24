@@ -1,0 +1,60 @@
+'use strict';
+/**
+ * Scam taxonomy — international framing.
+ * Each pattern: id, label, description, tells[] (regex sources, case-insensitive),
+ * weight (contribution when the category matches), interrogation angle.
+ * Payment rails are named generically across regions (UPI, Zelle, Faster
+ * Payments, SEPA instant, PIX, M-Pesa) so the same script is caught anywhere.
+ */
+const TAXONOMY = [
+  { id:'fake_courier_customs', label:'Fake courier / customs parcel',
+    description:'A parcel is "held" for a fee, contraband is alleged, or a redelivery charge is demanded by phone/link.',
+    weight:14, angle:'Ask for the tracking number and the official depot you can visit in person.',
+    tells:['parcel (is )?(held|seized|stuck)','package (is )?(held|seized|stuck)','customs (fee|charge|duty|clearance)','courier (company|department|service)','redelivery (fee|charge)','illegal (items|goods|substances) in (your|the) (parcel|package)','consignment'] },
+  { id:'kyc_account_freeze', label:'KYC / account-freeze impersonation',
+    description:'Identity re-verification demanded urgently or the account/SIM/wallet will be frozen or closed.',
+    weight:16, angle:'Ask why verification cannot be done inside the official app or branch.',
+    tells:['kyc (update|verification|expired|pending|incomplete)','re-?verif(y|ication) (your )?(identity|account|details)','account (will be|is being|has been) (frozen|blocked|suspended|closed|deactivated)','sim (will be|is being) (blocked|deactivated)','wallet (will be|is being) (frozen|blocked)','complete (your )?verification (now|today|immediately)'] },
+  { id:'bank_fraud_department', label:'Fake bank fraud / security department',
+    description:'Caller claims to be the bank stopping fraud, then moves money to a "safe account" or harvests codes.',
+    weight:16, angle:'Ask to hang up and call the number printed on the card; a real bank accepts this.',
+    tells:['fraud (department|team|prevention)','security department','safe account','suspicious (transaction|activity) on your account','we (have )?(detected|noticed) (a )?(suspicious|unauthori[sz]ed)','move (your )?(money|funds) to (a |the )?safe'] },
+  { id:'instant_payment_refund', label:'Instant-payment refund / collect-request trick',
+    description:'A "refund" that requires approving a collect request, entering a PIN, or scanning a QR code. Real refunds never need a PIN.',
+    weight:18, angle:'Ask why receiving money would require entering a PIN or approving a request.',
+    tells:['refund (will be|is being) (processed|credited)','approve (the )?(collect )?request','enter (your )?(upi )?pin to (receive|get|claim)','scan (this|the) qr (code )?to (receive|get|claim)','cashback (claim|credited)','(upi|zelle|faster payments|pix|m-?pesa) refund'] },
+  { id:'digital_arrest', label:'Law-enforcement / "digital arrest" extortion',
+    description:'Police, tax, immigration or a court allegedly has a warrant; victim is kept on the line under surveillance and told to pay to avoid arrest.',
+    weight:20, angle:'Ask for the case number, the station address, and to attend in person with a lawyer.',
+    tells:['arrest warrant','digital arrest','you are under (arrest|surveillance|investigation)','money laundering (case|investigation)','do not (disconnect|hang up|cut the call)','stay on (the )?(call|line)','video (call|surveillance)','(police|officer|inspector|federal agent|tax officer) (speaking|calling|here)','non-?bailable'] },
+  { id:'tech_support_remote_access', label:'Tech-support / remote-access takeover',
+    description:'Virus, licence or subscription problem used to install remote-access software and drain accounts.',
+    weight:18, angle:'Ask for the ticket number and why a support agent needs banking access.',
+    tells:['your (computer|device|phone) (is|has been) (infected|hacked|compromised)','install (anydesk|teamviewer|quicksupport|the app|this app)','remote (access|session|support)','screen ?shar(e|ing)','virus (detected|alert)','subscription (renewal|will be charged|auto-?debit)'] },
+  { id:'investment_crypto', label:'Investment / crypto doubling',
+    description:'Guaranteed returns, insider trading group, or withdrawal unlocked only after another deposit.',
+    weight:14, angle:'Ask for the regulator licence number and to withdraw a small amount first.',
+    tells:['guaranteed (returns|profit)','double your (money|investment)','crypto (trading|investment|signal)','withdrawal (fee|tax|charge) (to|before)','trading (group|mentor|signal)','(daily|weekly) profit of'] },
+  { id:'job_task_scam', label:'Job / task-earning scam',
+    description:'Easy online tasks, ratings or reviews that require prepaid deposits to unlock earnings.',
+    weight:12, angle:'Ask for the company registration and a written contract before any deposit.',
+    tells:['earn (money )?(by )?(completing|doing) tasks','rate (hotels|products|videos)','prepaid task','deposit to (unlock|withdraw) (your )?(earnings|salary|commission)','work from home (job|offer).{0,40}(deposit|fee|telegram|whatsapp)'] },
+  { id:'utility_disconnect', label:'Utility disconnection threat',
+    description:'Power/water/internet cut within hours unless an overdue bill is paid to a personal account or link.',
+    weight:14, angle:'Ask for the account number and pay only through the utility official channel.',
+    tells:['(electricity|power|water|gas|internet) (connection )?(will be|is being) (disconnected|cut)','overdue bill','disconnection (notice|tonight|today)','meter (will be|is being) (removed|disconnected)'] },
+  { id:'family_emergency', label:'Family-emergency / voice impersonation',
+    description:'A "relative" in trouble, a changed number, urgent money, secrecy from the rest of the family.',
+    weight:16, angle:'Ask a question only the real relative can answer, and call their known number.',
+    tells:['(mom|mum|dad|mother|father),? (it\'s|this is) me','my (new|changed) number','(i am|i\'m) in (trouble|hospital|jail|an accident)','do not tell (mom|dad|the family)','bail money','kidnapped|hostage'] },
+  { id:'lottery_prize', label:'Lottery / prize advance fee',
+    description:'A prize never entered for, released after tax/processing fees.',
+    weight:14, angle:'Ask which draw was entered, and why tax cannot be deducted from the prize.',
+    tells:['you (have )?won','lottery (prize|winner|draw)','lucky draw','claim (your )?prize','processing fee to (claim|release)'] },
+  { id:'loan_approval_fee', label:'Loan-approval advance fee',
+    description:'Pre-approved loan released after insurance/processing fees to a personal account.',
+    weight:12, angle:'Ask for the lender licence and to deduct fees from the disbursal.',
+    tells:['loan (is )?(pre-?approved|approved)','processing fee (for|to release) (the )?loan','insurance fee before (disbursal|release)','instant loan (approved|offer).{0,40}fee'] },
+];
+const byId = Object.fromEntries(TAXONOMY.map(t=>[t.id,t]));
+module.exports = { TAXONOMY, byId };

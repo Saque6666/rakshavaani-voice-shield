@@ -1,0 +1,80 @@
+# Devpost submission text (paste-ready; fill the bracketed fields at submission)
+
+**Project name:** RakshaVaani Voice Shield — the scam-call interrogator
+**Track:** Track 1: The Voice AI Agent
+**Phone number for judges:** [INSERT TWILIO NUMBER — international format]
+**Repo:** [INSERT PUBLIC GITHUB URL] · **Demo video:** [INSERT YOUTUBE URL, <3 min]
+**Live verdict page:** [INSERT DEPLOYED URL]/verdict
+
+## Inspiration
+Phone scams don't hack devices; they hack people — with urgency, secrecy, and
+borrowed authority. The victim is alone on the call with a professional liar.
+RakshaVaani already detected voice scams in a web app. Voice Shield takes that
+fight onto the phone network itself, where the scam actually happens, and
+flips the interaction: instead of a bot taking orders, this agent
+cross-examines the caller's story.
+
+## What it does
+Call the number and describe or replay what the suspicious caller said. A
+three-agent crew works the call in real time:
+- **Scout** extracts claims — claimed identity, hard asks (OTP, PIN, remote
+  access, personal-account payment), pressure tactics (secrecy,
+  stay-on-the-line, threats), and legitimacy cues — each with a quote.
+- **Interrogator** asks the verification questions that break scam scripts:
+  "I will hang up and call the number on my card — what is your name,
+  department, and case reference?" Genuine callers answer. Scammers deflect,
+  threaten, or flee, and each reaction is scored.
+- **Auditor** delivers a spoken verdict — scam / suspicious / likely genuine —
+  with a 0–100 risk score where every point traces to a quoted red flag.
+A live web page shows verdict, pattern, and red flags as the call happens.
+
+It recognises 12 international scam patterns: fake courier/customs, KYC
+account-freeze, fake bank fraud department, instant-payment refund tricks
+(UPI/Zelle/Faster Payments/PIX/M-Pesa), digital arrest, tech-support remote
+access, investment/crypto, job-task, utility disconnect, family-emergency
+impersonation, lottery, and loan advance-fee.
+
+## How we built it
+Twilio Conversation Relay handles speech-to-text/text-to-speech; our server
+speaks its WebSocket JSON protocol (setup/prompt/interrupt/dtmf in, text
+tokens out) behind a TwiML `<Connect><ConversationRelay>` webhook. The crew
+is deterministic Node.js with zero dependencies — WebSocket framing included —
+so the verdict is fast, explainable, and identical every time. An optional
+OpenAI-compatible LLM hook adds a plain-language advisory note but can never
+override the verdict. Multi-page live site: dashboard with a turn-by-turn
+simulator running the identical crew, live verdict feed, eval page, about.
+
+## Evaluation
+20 scripted calls (10 scam, 10 genuine — including hard negatives: a real
+bank fraud alert and a real courier call). Strict accuracy 20/20, scam
+detection 10/10, false positives 0/10, false negatives 0/10. Stated plainly:
+transcripts are scripted, English, author-written against the same taxonomy,
+so this validates the implementation, not field accuracy. No real victim
+audio is used anywhere. 19 automated tests pass (`node --test`).
+
+## Challenges
+Not false-flagging legitimate callers was the hard part: a real bank fraud
+alert and a scam share vocabulary ("suspicious transaction"). The fix was
+scoring legitimacy cues — "we will never ask for your OTP", "hang up and call
+the number on your card", verifiable references — and treating negated
+education ("never share your OTP") as the opposite of an ask.
+
+## What's next
+Multilingual interrogation, consented labelled call data for field accuracy,
+carrier/bank partnerships so the shield can be conferenced into a live
+suspicious call, and a family-alert flow when a verdict is "scam".
+
+## Built with
+Twilio Conversation Relay, Node.js (zero dependencies), WebSockets (RFC 6455),
+HTML/CSS/JS. Existing product: RakshaVaani (rakshavaani.vercel.app) — the
+entire phone channel, agent crew, taxonomy implementation, live verdict
+pages, and eval in this repo are new work built during the submission period.
+
+## Testing instructions for judges
+1. Dial [NUMBER]. Read any scam script aloud (examples in the repo,
+   `eval/calls.json`) — or improvise one: demand an OTP, impose secrecy,
+   threaten a freeze. The agent interrogates, then verdicts.
+2. Call again and read a genuine script (G01, the bank fraud alert). It
+   should verdict "likely genuine".
+3. Watch [LIVE URL]/verdict during the call; try the web simulator at
+   [LIVE URL]/ and the eval table at [LIVE URL]/eval.

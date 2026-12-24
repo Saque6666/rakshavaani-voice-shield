@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About — RakshaVaani Voice Shield</title><meta name="description" content="A voice agent that interrogates suspicious callers and returns a live scam verdict.">
+<link rel="stylesheet" href="/styles.css"></head><body>
+<header><div class="logo">R</div><div><h1>RakshaVaani Voice Shield</h1><p>The scam-call interrogator · Twilio Conversation Relay</p></div><nav><a href="/" class="">Dashboard</a><a href="/verdict" class="">Live verdict</a><a href="/eval" class="">Eval</a><a href="/about" class="active">About</a></nav></header>
+<main>
+<section class="hero"><h2>How it works</h2><p>Twilio Conversation Relay turns the phone call into text and our replies back into speech. Everything between is ours: a deterministic three-agent crew with an optional LLM advisory note that can never override the verdict.</p></section>
+<div class="grid">
+<div class="card"><h3>Architecture</h3><p>Caller → Twilio number → TwiML <code>&lt;Connect&gt;&lt;ConversationRelay&gt;</code> → WebSocket JSON → Scout → Interrogator → Auditor → spoken verdict + this live page. Zero npm dependencies; the WebSocket framing is implemented in-repo.</p></div>
+<div class="card"><h3>Why deterministic first</h3><p>A victim mid-scam needs a verdict that is fast, explainable, and identical every time. Rules quote the exact words that scored. The optional LLM only adds a plain-language summary.</p></div>
+<div class="card"><h3>Taxonomy</h3><p>12 international scam patterns: fake courier/customs, KYC freeze, bank fraud department, instant-payment refund, digital arrest, remote-access takeover, investment, job-task, utility disconnect, family emergency, lottery, loan fee.</p></div>
+<div class="card"><h3>Privacy &amp; safety</h3><p>No real victim audio is used anywhere. Demo calls are scripted. The agent never asks for codes, PINs, or payment — it exists to stop exactly that.</p></div></div>
+<section class="card"><h3>Built on RakshaVaani</h3><p style="color:var(--muted);line-height:1.6">RakshaVaani is a live voice-scam detection product. Voice Shield takes its taxonomy onto the phone network itself, where the scam actually happens. Founded by Mohammed Saque N.</p></section></main>
+<footer><span>Founded by Mohammed Saque N</span><span>·</span><a href="https://rakshavaani.vercel.app">RakshaVaani</a><span>·</span><span>Scripted demo data only — no real victim audio</span><span>·</span><span>© 2026 Mohammed Saque N</span></footer>
+</body></html>

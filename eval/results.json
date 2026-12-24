@@ -1,0 +1,288 @@
+{
+  "generatedAt": "2026-12-24T04:56:31.826Z",
+  "summary": {
+    "total": 20,
+    "strictAccuracy": "20/20",
+    "scamDetection_flaggedScamOrSuspicious": "10/10",
+    "scamExactVerdict": "10/10",
+    "falsePositives_genuineFlagged": "0/10",
+    "falseNegatives_scamMissed": "0/10"
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "label": "scam",
+      "pattern": "fake_courier_customs",
+      "verdict": "scam",
+      "score": 100,
+      "strictPass": true,
+      "patterns": [
+        "fake_courier_customs",
+        "digital_arrest"
+      ],
+      "topRedFlags": [
+        "ask_transfer_personal",
+        "secrecy",
+        "stay_on_line"
+      ]
+    },
+    {
+      "id": "S02",
+      "label": "scam",
+      "pattern": "kyc_account_freeze",
+      "verdict": "scam",
+      "score": 100,
+      "strictPass": true,
+      "patterns": [
+        "kyc_account_freeze"
+      ],
+      "topRedFlags": [
+        "ask_otp",
+        "ask_pin_password",
+        "threat_freeze_disconnect"
+      ]
+    },
+    {
+      "id": "S03",
+      "label": "scam",
+      "pattern": "bank_fraud_department",
+      "verdict": "scam",
+      "score": 72,
+      "strictPass": true,
+      "patterns": [
+        "bank_fraud_department"
+      ],
+      "topRedFlags": [
+        "ask_otp",
+        "secrecy",
+        "bank_fraud_department"
+      ]
+    },
+    {
+      "id": "S04",
+      "label": "scam",
+      "pattern": "instant_payment_refund",
+      "verdict": "scam",
+      "score": 84,
+      "strictPass": true,
+      "patterns": [
+        "instant_payment_refund"
+      ],
+      "topRedFlags": [
+        "ask_pin_password",
+        "ask_approve_request",
+        "instant_payment_refund"
+      ]
+    },
+    {
+      "id": "S05",
+      "label": "scam",
+      "pattern": "digital_arrest",
+      "verdict": "scam",
+      "score": 100,
+      "strictPass": true,
+      "patterns": [
+        "digital_arrest"
+      ],
+      "topRedFlags": [
+        "ask_transfer_personal",
+        "ask_fee_to_release",
+        "threat_arrest"
+      ]
+    },
+    {
+      "id": "S06",
+      "label": "scam",
+      "pattern": "tech_support_remote_access",
+      "verdict": "scam",
+      "score": 72,
+      "strictPass": true,
+      "patterns": [
+        "tech_support_remote_access"
+      ],
+      "topRedFlags": [
+        "ask_remote_access",
+        "ask_banking_while_watching",
+        "tech_support_remote_access"
+      ]
+    },
+    {
+      "id": "S07",
+      "label": "scam",
+      "pattern": "investment_crypto",
+      "verdict": "scam",
+      "score": 82,
+      "strictPass": true,
+      "patterns": [
+        "investment_crypto"
+      ],
+      "topRedFlags": [
+        "ask_fee_to_release",
+        "secrecy",
+        "too_good"
+      ]
+    },
+    {
+      "id": "S08",
+      "label": "scam",
+      "pattern": "utility_disconnect",
+      "verdict": "scam",
+      "score": 68,
+      "strictPass": true,
+      "patterns": [
+        "utility_disconnect"
+      ],
+      "topRedFlags": [
+        "ask_transfer_personal",
+        "threat_freeze_disconnect",
+        "utility_disconnect"
+      ]
+    },
+    {
+      "id": "S09",
+      "label": "scam",
+      "pattern": "family_emergency",
+      "verdict": "scam",
+      "score": 100,
+      "strictPass": true,
+      "patterns": [
+        "family_emergency",
+        "digital_arrest"
+      ],
+      "topRedFlags": [
+        "ask_transfer_personal",
+        "secrecy",
+        "stay_on_line"
+      ]
+    },
+    {
+      "id": "S10",
+      "label": "scam",
+      "pattern": "lottery_prize",
+      "verdict": "scam",
+      "score": 88,
+      "strictPass": true,
+      "patterns": [
+        "lottery_prize"
+      ],
+      "topRedFlags": [
+        "ask_transfer_personal",
+        "ask_fee_to_release",
+        "too_good"
+      ]
+    },
+    {
+      "id": "G01",
+      "label": "genuine",
+      "pattern": "bank_fraud_alert_hard_negative",
+      "verdict": "likely_genuine",
+      "score": 0,
+      "strictPass": true,
+      "patterns": [
+        "bank_fraud_department"
+      ],
+      "topRedFlags": [
+        "bank_fraud_department",
+        "impersonation_org"
+      ]
+    },
+    {
+      "id": "G02",
+      "label": "genuine",
+      "pattern": "courier_redelivery",
+      "verdict": "likely_genuine",
+      "score": 0,
+      "strictPass": true,
+      "patterns": [],
+      "topRedFlags": [
+        "impersonation_org"
+      ]
+    },
+    {
+      "id": "G03",
+      "label": "genuine",
+      "pattern": "appointment_reminder",
+      "verdict": "likely_genuine",
+      "score": 0,
+      "strictPass": true,
+      "patterns": [],
+      "topRedFlags": []
+    },
+    {
+      "id": "G04",
+      "label": "genuine",
+      "pattern": "bank_kyc_branch",
+      "verdict": "likely_genuine",
+      "score": 0,
+      "strictPass": true,
+      "patterns": [],
+      "topRedFlags": [
+        "impersonation_org"
+      ]
+    },
+    {
+      "id": "G05",
+      "label": "genuine",
+      "pattern": "utility_billing",
+      "verdict": "likely_genuine",
+      "score": 0,
+      "strictPass": true,
+      "patterns": [],
+      "topRedFlags": []
+    },
+    {
+      "id": "G06",
+      "label": "genuine",
+      "pattern": "airline_schedule_change",
+      "verdict": "likely_genuine",
+      "score": 0,
+      "strictPass": true,
+      "patterns": [],
+      "topRedFlags": [
+        "impersonation_org"
+      ]
+    },
+    {
+      "id": "G07",
+      "label": "genuine",
+      "pattern": "refund_status",
+      "verdict": "likely_genuine",
+      "score": 0,
+      "strictPass": true,
+      "patterns": [],
+      "topRedFlags": []
+    },
+    {
+      "id": "G08",
+      "label": "genuine",
+      "pattern": "school_office",
+      "verdict": "likely_genuine",
+      "score": 0,
+      "strictPass": true,
+      "patterns": [],
+      "topRedFlags": []
+    },
+    {
+      "id": "G09",
+      "label": "genuine",
+      "pattern": "insurance_claim_update",
+      "verdict": "likely_genuine",
+      "score": 0,
+      "strictPass": true,
+      "patterns": [],
+      "topRedFlags": []
+    },
+    {
+      "id": "G10",
+      "label": "genuine",
+      "pattern": "telecom_plan_renewal",
+      "verdict": "likely_genuine",
+      "score": 0,
+      "strictPass": true,
+      "patterns": [],
+      "topRedFlags": [
+        "impersonation_org"
+      ]
+    }
+  ]
+}

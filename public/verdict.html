@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live verdict — RakshaVaani Voice Shield</title><meta name="description" content="A voice agent that interrogates suspicious callers and returns a live scam verdict.">
+<link rel="stylesheet" href="/styles.css"></head><body>
+<header><div class="logo">R</div><div><h1>RakshaVaani Voice Shield</h1><p>The scam-call interrogator · Twilio Conversation Relay</p></div><nav><a href="/" class="">Dashboard</a><a href="/verdict" class="active">Live verdict</a><a href="/eval" class="">Eval</a><a href="/about" class="">About</a></nav></header>
+<main>
+<section class="hero"><h2>Live verdict feed</h2><p>Every phone call and web interrogation lands here as it happens — verdict, score, matched pattern, and quoted red flags. This page polls the server every two seconds.</p></section>
+<div id="feed"><p style="color:var(--muted)">Waiting for the first call… run the simulator on the dashboard, or dial the Twilio number once it is wired.</p></div></main>
+<footer><span>Founded by Mohammed Saque N</span><span>·</span><a href="https://rakshavaani.vercel.app">RakshaVaani</a><span>·</span><span>Scripted demo data only — no real victim audio</span><span>·</span><span>© 2026 Mohammed Saque N</span></footer>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function load(){try{const rows=await(await fetch('/api/verdicts')).json();
+ if(!rows.length)return;
+ document.getElementById('feed').innerHTML=rows.map(r=>`<div class="verdict ${r.verdict}">
+ <div class="row" style="justify-content:space-between"><strong>${esc(r.verdict.replace('_',' ').toUpperCase())}</strong>
+ <span class="tag">${esc(r.source)}</span><span class="tag">${new Date(r.at).toLocaleTimeString()}</span></div>
+ <div class="score">${r.score}<span style="font-size:18px;color:var(--muted)">/100</span></div>
+ <p>${esc(r.headline)}</p>${(r.patterns||[]).map(p=>`<span class="tag">${esc(p.label)}</span>`).join('')}
+ <ul>${(r.redFlags||[]).map(f=>`<li><strong>${esc(f.label)}</strong> (+${f.weight}) — “${esc(f.quote)}”</li>`).join('')||'<li>No red flags.</li>'}</ul></div>`).join('');
+}catch(e){}}
+load();setInterval(load,2000);
+</script></body></html>

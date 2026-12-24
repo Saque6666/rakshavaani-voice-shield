@@ -1,0 +1,13 @@
+{
+  "name": "rakshavaani-voice-shield",
+  "version": "1.0.0",
+  "description": "Twilio Conversation Relay voice agent that interrogates suspicious callers and returns a live scam verdict. Scout / Interrogator / Auditor crew, zero dependencies.",
+  "license": "MIT",
+  "author": "Mohammed Saque N",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "eval": "node eval/run-eval.js"
+  }
+}

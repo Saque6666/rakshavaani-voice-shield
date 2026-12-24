@@ -28,11 +28,18 @@ three-agent crew works the call in real time:
   with a 0–100 risk score where every point traces to a quoted red flag.
 A live web page shows verdict, pattern, and red flags as the call happens.
 
-It recognises 12 international scam patterns: fake courier/customs, KYC
+It recognises 18 international scam patterns: fake courier/customs, KYC
 account-freeze, fake bank fraud department, instant-payment refund tricks
 (UPI/Zelle/Faster Payments/PIX/M-Pesa), digital arrest, tech-support remote
 access, investment/crypto, job-task, utility disconnect, family-emergency
-impersonation, lottery, and loan advance-fee.
+impersonation, lottery, loan advance-fee, marketplace overpayment/rental
+deposit, tax-refund/government impersonation, executive voice-clone wire
+fraud, charity/disaster impersonation, SIM-swap/eSIM takeover, and
+romance/pig-butchering investment. Romanised Hindi, Tamil and Spanish
+hard-ask phrases are covered too ("OTP batao", "OTP sollunga", "dígame el
+código") — including the genuine "we never ask" equivalents, so a real bank
+alert in those languages is not flagged. Native-script/ASR performance is a
+stated limitation.
 
 ## How we built it
 Twilio Conversation Relay handles speech-to-text/text-to-speech; our server
@@ -45,12 +52,16 @@ override the verdict. Multi-page live site: dashboard with a turn-by-turn
 simulator running the identical crew, live verdict feed, eval page, about.
 
 ## Evaluation
-20 scripted calls (10 scam, 10 genuine — including hard negatives: a real
-bank fraud alert and a real courier call). Strict accuracy 20/20, scam
-detection 10/10, false positives 0/10, false negatives 0/10. Stated plainly:
-transcripts are scripted, English, author-written against the same taxonomy,
-so this validates the implementation, not field accuracy. No real victim
-audio is used anywhere. 19 automated tests pass (`node --test`).
+48 scripted calls (24 scam, 24 genuine; English plus romanised Hindi, Tamil
+and Spanish — including hard negatives: a genuine bank fraud alert, urgent
+airline rebooking, a police lost-property call, and genuine multilingual
+alerts that mention OTPs only to say "never share"). Strict accuracy 48/48,
+scam detection 24/24, false positives 0/24, false negatives 0/24. Stated
+plainly: transcripts are scripted and author-written against the same
+taxonomy, and multilingual samples are romanised text, not native script or
+speech-to-text output — so this validates the implementation, not field
+accuracy. No real victim audio is used anywhere. 27 automated tests pass
+(`node --test`).
 
 ## Challenges
 Not false-flagging legitimate callers was the hard part: a real bank fraud
@@ -59,8 +70,23 @@ scoring legitimacy cues — "we will never ask for your OTP", "hang up and call
 the number on your card", verifiable references — and treating negated
 education ("never share your OTP") as the opposite of an ask.
 
+## Architecture
+```mermaid
+flowchart LR
+  Caller([Judge dials number]) --> Twilio[Twilio number]
+  Twilio -->|Voice webhook| TwiML["/twiml Connect + ConversationRelay"]
+  TwiML --> Relay[Conversation Relay STT/TTS]
+  Relay <-->|WebSocket JSON| Server[Node server, zero dependencies]
+  Server --> Scout[Scout] --> Auditor[Auditor: score + quoted verdict]
+  Scout --> Interrogator[Interrogator: verification question]
+  Interrogator --> Relay
+  Auditor --> Relay
+  Auditor --> Verdict[Live verdict page]
+```
+
 ## What's next
-Multilingual interrogation, consented labelled call data for field accuracy,
+Native-script multilingual interrogation, consented labelled call data for
+field accuracy,
 carrier/bank partnerships so the shield can be conferenced into a live
 suspicious call, and a family-alert flow when a verdict is "scam".
 
@@ -74,7 +100,12 @@ pages, and eval in this repo are new work built during the submission period.
 1. Dial [NUMBER]. Read any scam script aloud (examples in the repo,
    `eval/calls.json`) — or improvise one: demand an OTP, impose secrecy,
    threaten a freeze. The agent interrogates, then verdicts.
-2. Call again and read a genuine script (G01, the bank fraud alert). It
-   should verdict "likely genuine".
-3. Watch [LIVE URL]/verdict during the call; try the web simulator at
-   [LIVE URL]/ and the eval table at [LIVE URL]/eval.
+2. Call again and read a genuine script (G01, the bank fraud alert, or G24,
+   the police lost-property call). It should verdict "likely genuine" — the
+   false-positive test.
+3. Watch [LIVE URL]/verdict during the call (one card per call, quoted red
+   flags); try the web simulator at [LIVE URL]/ (scam, genuine, Hindi
+   romanised and police presets) and the 48-call eval table at
+   [LIVE URL]/eval.
+4. Interrupt the agent mid-sentence and stay silent once — turn-taking
+   should recover gracefully.

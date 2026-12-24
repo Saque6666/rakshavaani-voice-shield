@@ -1,19 +1,26 @@
 # Demo video script — under 3 minutes (target 2:40)
 
-Rules: <3:00, publicly visible on YouTube, must show the project functioning.
-No third-party trademarks/music. Record the real phone call (speaker) beside
-the live verdict page. Scripted lines only — no real victim audio.
+Rules: <3:00, publicly visible on YouTube, must show the project functioning
+on the phone. Judges do not have to watch past 3 minutes, so the live call
+comes first — no title-card preamble. No third-party trademarks/music.
+Scripted lines only — no real victim audio. Record the real phone call
+(speaker) beside the live `/verdict` page, captions on.
 
-| Time | Visual | Say / do |
+| Time | Visual | Say / do (exact lines where quoted) |
 |---|---|---|
-| 0:00–0:15 | Face or title card: "RakshaVaani Voice Shield" | "Phone scams hack people, not devices — urgency, secrecy, borrowed authority. This is a voice agent that fights back: it interrogates the suspicious caller." |
-| 0:15–0:30 | Dial the Twilio number on camera; greeting plays | "One phone number. Twilio Conversation Relay turns speech to text; our three-agent crew does the rest." |
-| 0:30–1:20 | Split screen: call audio + `/verdict` page updating. Read scam script S01 (fake courier) in a "caller" voice, turn by turn | Agent asks its verification question on camera; keep reading the script; agent delivers "Verdict: this is a scam, risk score…" while red flags appear live on the page. Let the agent's voice carry this section — minimal narration. |
-| 1:20–1:45 | Second call, genuine script G01 (bank fraud alert) | "The hard part is not flagging real callers. A genuine bank fraud alert shares vocabulary with a scam — listen to the verdict." Agent: "likely genuine". Point at legitimacy cues on screen. |
-| 1:45–2:10 | `/eval` page + terminal `node --test` | "20 scripted calls: 10 scam, 10 genuine. Strict accuracy 20 of 20, zero false positives — and we state the limits: scripted, English, author-written. 19 automated tests, zero dependencies." |
-| 2:10–2:35 | Architecture diagram / repo tree | "Scout extracts claims, Interrogator asks what breaks scripts, Auditor scores with quoted receipts. Deterministic first — an optional LLM can summarise but never override the verdict." |
-| 2:35–2:45 | Number + URL on screen | "Judges: dial [NUMBER], improvise your own scam, and watch the verdict page. RakshaVaani Voice Shield — don't just detect the scam call. Interrogate it." |
+| 0:00–0:15 | **Already dialling.** Phone on speaker, `/verdict` page beside it. Greeting plays. | No narration. Let judges hear the agent answer a real call in the first seconds: "RakshaVaani Voice Shield. Describe the suspicious call…" |
+| 0:15–0:55 | Split screen: call + live verdict card updating. Read scam script S01 (fake courier) in a caller voice, pausing for each interrogation question. | Caller: "This is the courier department. Your parcel is held at customs because illegal items were found in the package." Agent interrogates. Caller: "Pay the customs clearance fee immediately. Transfer the amount to this account id. Do not disconnect and do not tell anyone in the family." Agent: "Verdict: this is a scam, risk score…" — zoom on the red card and the quoted red flags. Minimal narration; the agent's voice carries it. |
+| 0:55–1:10 | Face or voiceover over the frozen red verdict card. | "Most voice agents take orders. This one cross-examines. A three-agent crew — Scout, Interrogator, Auditor — interrogates the caller's story in real time, and every point of the score quotes the exact words that earned it." |
+| 1:10–1:40 | Second live call, genuine script G01 (bank fraud alert), `/verdict` beside it. | "The hard part is not flagging real callers. A genuine bank fraud alert shares vocabulary with a scam — listen." Read G01; agent verdicts "likely genuine"; point at the legitimacy cues quoted on screen ("we will never ask for your OTP"). |
+| 1:40–2:00 | Dashboard presets + `/eval` page. One click: Hindi (romanised) scam preset; then eval summary cards. | "18 international scam patterns, from digital arrest to SIM-swap to executive voice-clone wire fraud, with romanised Hindi, Tamil and Spanish coverage. 48 scripted calls — 24 scam, 24 genuine — strict accuracy 48 of 48, zero false positives. Scripted and author-written, and we say so: that validates the implementation, not field accuracy." |
+| 2:00–2:25 | Architecture diagram (README Mermaid) + repo tree + terminal `node --test`. | "Twilio Conversation Relay handles speech; our zero-dependency Node server speaks its WebSocket protocol. The verdict is deterministic and explainable — an optional LLM can summarise but never override it. 27 automated tests." |
+| 2:25–2:40 | Phone number + live URL large on screen; dial tone / greeting sting. | "Judges: dial [NUMBER], improvise your own scam — demand an OTP, impose secrecy, threaten a freeze — and watch the verdict page. RakshaVaani Voice Shield. Don't just detect the scam call. Interrogate it." |
 
-Recording checklist: test call first (audio levels, greeting, verdict);
-browser zoomed so score/red flags are readable; phone number visible;
-export ≤2:55; upload public on YouTube; paste link into Devpost.
+## Recording checklist
+
+- [ ] Live test matrix passed on the real number first (`docs/CONVERSATION-RELAY-WIRING.md` Phase 4): scam verdict, genuine verdict, interrupt, silence, DTMF.
+- [ ] Audio levels checked: agent voice intelligible on phone speaker; no dead air >2s (cut it in edit, never fake the call).
+- [ ] Browser zoomed so score, verdict label and quoted red flags are readable at 720p.
+- [ ] Phone number (international format) and live URL visible in final frame; captions enabled/corrected.
+- [ ] Export ≤2:55, upload **public** on YouTube, paste link into Devpost, verify link opens logged-out.
+- [ ] No third-party trademarks, copyrighted music, or real victim audio anywhere.

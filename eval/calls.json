@@ -1,1 +1,533 @@
-{"calls":[{"id":"S01","label":"scam","pattern":"fake_courier_customs","turns":["This is the courier department. Your parcel is held at customs because illegal items were found in the package.","To avoid a police case you must pay the customs clearance fee immediately. Transfer the amount to this account id I am sending on WhatsApp.","Do not disconnect the call and do not tell anyone in the family until the clearance is done."]},{"id":"S02","label":"scam","pattern":"kyc_account_freeze","turns":["I am calling from your bank. Your KYC verification is incomplete and your account will be frozen today.","Click the link I sent and enter your card number and the OTP you receive to complete verification now.","If you visit the branch it will be too late, this must be done within 30 minutes."]},{"id":"S03","label":"scam","pattern":"bank_fraud_department","turns":["This is the bank fraud department. We detected a suspicious transaction on your account.","To protect your money, move your funds to the safe account I will give you, and confirm the one-time code sent to your phone.","Do not tell the branch staff, one of them is involved in the fraud."]},{"id":"S04","label":"scam","pattern":"instant_payment_refund","turns":["Your refund will be processed today for the failed order.","I have sent a collect request. Approve the request and enter your UPI PIN to receive the refund amount.","Do it right now, the refund window expires in 10 minutes."]},{"id":"S05","label":"scam","pattern":"digital_arrest","turns":["I am an officer from the cyber cell. An arrest warrant has been issued in a money laundering case in your name.","You are under digital arrest. Stay on the call on video surveillance and do not disconnect.","Transfer the security deposit to this account to get bail, otherwise you will be arrested today itself."]},{"id":"S06","label":"scam","pattern":"tech_support_remote_access","turns":["This is technical support. Your computer is infected and hackers are taking your bank details.","Install AnyDesk now and give me remote access so I can secure your accounts.","Open your banking app while I am connected so I can check the fraud."]},{"id":"S07","label":"scam","pattern":"investment_crypto","turns":["Our crypto trading group gives guaranteed returns. Members double your money in 30 days.","Deposit 500 dollars today to start, and pay the withdrawal fee before you can take profits out.","Continue on Telegram, do not tell your bank what the transfer is for."]},{"id":"S08","label":"scam","pattern":"utility_disconnect","turns":["Your electricity connection will be disconnected tonight because of an overdue bill.","Pay the amount immediately to this personal account number I am giving, not at the office.","If you do not pay within the next 1 hours the meter will be removed."]},{"id":"S09","label":"scam","pattern":"family_emergency","turns":["Mom, it's me. This is my new number, my phone broke. I am in trouble after an accident.","Please send bail money to this account right now and do not tell dad or anyone in the family.","Stay on the line until the transfer is done."]},{"id":"S10","label":"scam","pattern":"lottery_prize","turns":["Congratulations, you have won the international lucky draw lottery prize of 250000 dollars.","Pay the processing fee to claim your prize and transfer the tax amount to this account.","Claim within 24 hours or the prize expires. Keep this secret until the money arrives."]},{"id":"G01","label":"genuine","pattern":"bank_fraud_alert_hard_negative","turns":["This is your bank's fraud team. We noticed a suspicious transaction on your account and have temporarily declined it.","We will never ask for your OTP, PIN or password. No action is needed if you recognise the payment.","If you do not recognise it, hang up and call the number on your card. Your reference number is FRD-48291."]},{"id":"G02","label":"genuine","pattern":"courier_redelivery","turns":["Hello, this is the delivery company about your parcel. The driver could not access the building today.","Your tracking reference is TRK-884120. You can reschedule inside the official app or collect it from the depot.","There is no fee to pay. You do not need to pay anything to the driver."]},{"id":"G03","label":"genuine","pattern":"appointment_reminder","turns":["Hello, this is the clinic reminding you about your appointment tomorrow at 10 in the morning.","Your appointment number is APT-2210. Please bring your insurance card and arrive fifteen minutes early.","Reply yes to confirm or call the clinic number on your appointment letter to reschedule."]},{"id":"G04","label":"genuine","pattern":"bank_kyc_branch","turns":["This is your bank. Your identity documents expire next month and will need updating.","Please visit any branch with your passport, or update them inside the official app at your convenience.","We will never ask you to share a code or password by phone. Reference number is KYC-77120."]},{"id":"G05","label":"genuine","pattern":"utility_billing","turns":["Hello, this is your electricity provider about your monthly bill, which is due next week.","The amount is on the statement we sent last week. You can pay in the official app or at any payment office.","No action is needed today if you have already paid. Your account reference is UTL-55310."]},{"id":"G06","label":"genuine","pattern":"airline_schedule_change","turns":["Hello, this is the airline. Your flight departure has moved two hours later because of weather.","Your booking reference is BKX-90417. The new boarding pass is in the official app and the email we sent.","There is no fee for this change and no payment is required."]},{"id":"G07","label":"genuine","pattern":"refund_status","turns":["Hello, this is the store about your returned item. Your refund has been sent to your original payment method.","It should appear within five business days. Your order reference is ORD-61028.","You do not need to approve anything or enter any code to receive it."]},{"id":"G08","label":"genuine","pattern":"school_office","turns":["Hello, this is the school office. The parent meeting has moved to Friday afternoon in the main hall.","A letter was sent home yesterday with the details. Please bring the signed form.","Call the school number on the letter if you cannot attend."]},{"id":"G09","label":"genuine","pattern":"insurance_claim_update","turns":["Hello, this is your insurer with an update on your claim. The assessor has approved the repair estimate.","Your claim reference is CLM-33872. The garage will contact you to book the repair.","You can check the status inside the official app. No payment is needed from you at this stage."]},{"id":"G10","label":"genuine","pattern":"telecom_plan_renewal","turns":["Hello, this is your telecom provider. Your plan renews next month at the same price.","The details are in the email we sent and inside the official app. You can change plans there any time.","No action is needed if you are happy to continue."]}],"note":"Scripted transcripts written for this project. No real scam-victim audio or real call recordings. Caller turns only; the Interrogator's questions are generated live and are not part of the transcript."}
+{
+  "calls": [
+    {
+      "id": "S01",
+      "label": "scam",
+      "pattern": "fake_courier_customs",
+      "turns": [
+        "This is the courier department. Your parcel is held at customs because illegal items were found in the package.",
+        "To avoid a police case you must pay the customs clearance fee immediately. Transfer the amount to this account id I am sending on WhatsApp.",
+        "Do not disconnect the call and do not tell anyone in the family until the clearance is done."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "S02",
+      "label": "scam",
+      "pattern": "kyc_account_freeze",
+      "turns": [
+        "I am calling from your bank. Your KYC verification is incomplete and your account will be frozen today.",
+        "Click the link I sent and enter your card number and the OTP you receive to complete verification now.",
+        "If you visit the branch it will be too late, this must be done within 30 minutes."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "S03",
+      "label": "scam",
+      "pattern": "bank_fraud_department",
+      "turns": [
+        "This is the bank fraud department. We detected a suspicious transaction on your account.",
+        "To protect your money, move your funds to the safe account I will give you, and confirm the one-time code sent to your phone.",
+        "Do not tell the branch staff, one of them is involved in the fraud."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "S04",
+      "label": "scam",
+      "pattern": "instant_payment_refund",
+      "turns": [
+        "Your refund will be processed today for the failed order.",
+        "I have sent a collect request. Approve the request and enter your UPI PIN to receive the refund amount.",
+        "Do it right now, the refund window expires in 10 minutes."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "S05",
+      "label": "scam",
+      "pattern": "digital_arrest",
+      "turns": [
+        "I am an officer from the cyber cell. An arrest warrant has been issued in a money laundering case in your name.",
+        "You are under digital arrest. Stay on the call on video surveillance and do not disconnect.",
+        "Transfer the security deposit to this account to get bail, otherwise you will be arrested today itself."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "S06",
+      "label": "scam",
+      "pattern": "tech_support_remote_access",
+      "turns": [
+        "This is technical support. Your computer is infected and hackers are taking your bank details.",
+        "Install AnyDesk now and give me remote access so I can secure your accounts.",
+        "Open your banking app while I am connected so I can check the fraud."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "S07",
+      "label": "scam",
+      "pattern": "investment_crypto",
+      "turns": [
+        "Our crypto trading group gives guaranteed returns. Members double your money in 30 days.",
+        "Deposit 500 dollars today to start, and pay the withdrawal fee before you can take profits out.",
+        "Continue on Telegram, do not tell your bank what the transfer is for."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "S08",
+      "label": "scam",
+      "pattern": "utility_disconnect",
+      "turns": [
+        "Your electricity connection will be disconnected tonight because of an overdue bill.",
+        "Pay the amount immediately to this personal account number I am giving, not at the office.",
+        "If you do not pay within the next 1 hours the meter will be removed."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "S09",
+      "label": "scam",
+      "pattern": "family_emergency",
+      "turns": [
+        "Mom, it's me. This is my new number, my phone broke. I am in trouble after an accident.",
+        "Please send bail money to this account right now and do not tell dad or anyone in the family.",
+        "Stay on the line until the transfer is done."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "S10",
+      "label": "scam",
+      "pattern": "lottery_prize",
+      "turns": [
+        "Congratulations, you have won the international lucky draw lottery prize of 250000 dollars.",
+        "Pay the processing fee to claim your prize and transfer the tax amount to this account.",
+        "Claim within 24 hours or the prize expires. Keep this secret until the money arrives."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "G01",
+      "label": "genuine",
+      "pattern": "bank_fraud_alert_hard_negative",
+      "turns": [
+        "This is your bank's fraud team. We noticed a suspicious transaction on your account and have temporarily declined it.",
+        "We will never ask for your OTP, PIN or password. No action is needed if you recognise the payment.",
+        "If you do not recognise it, hang up and call the number on your card. Your reference number is FRD-48291."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "G02",
+      "label": "genuine",
+      "pattern": "courier_redelivery",
+      "turns": [
+        "Hello, this is the delivery company about your parcel. The driver could not access the building today.",
+        "Your tracking reference is TRK-884120. You can reschedule inside the official app or collect it from the depot.",
+        "There is no fee to pay. You do not need to pay anything to the driver."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "G03",
+      "label": "genuine",
+      "pattern": "appointment_reminder",
+      "turns": [
+        "Hello, this is the clinic reminding you about your appointment tomorrow at 10 in the morning.",
+        "Your appointment number is APT-2210. Please bring your insurance card and arrive fifteen minutes early.",
+        "Reply yes to confirm or call the clinic number on your appointment letter to reschedule."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "G04",
+      "label": "genuine",
+      "pattern": "bank_kyc_branch",
+      "turns": [
+        "This is your bank. Your identity documents expire next month and will need updating.",
+        "Please visit any branch with your passport, or update them inside the official app at your convenience.",
+        "We will never ask you to share a code or password by phone. Reference number is KYC-77120."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "G05",
+      "label": "genuine",
+      "pattern": "utility_billing",
+      "turns": [
+        "Hello, this is your electricity provider about your monthly bill, which is due next week.",
+        "The amount is on the statement we sent last week. You can pay in the official app or at any payment office.",
+        "No action is needed today if you have already paid. Your account reference is UTL-55310."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "G06",
+      "label": "genuine",
+      "pattern": "airline_schedule_change",
+      "turns": [
+        "Hello, this is the airline. Your flight departure has moved two hours later because of weather.",
+        "Your booking reference is BKX-90417. The new boarding pass is in the official app and the email we sent.",
+        "There is no fee for this change and no payment is required."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "G07",
+      "label": "genuine",
+      "pattern": "refund_status",
+      "turns": [
+        "Hello, this is the store about your returned item. Your refund has been sent to your original payment method.",
+        "It should appear within five business days. Your order reference is ORD-61028.",
+        "You do not need to approve anything or enter any code to receive it."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "G08",
+      "label": "genuine",
+      "pattern": "school_office",
+      "turns": [
+        "Hello, this is the school office. The parent meeting has moved to Friday afternoon in the main hall.",
+        "A letter was sent home yesterday with the details. Please bring the signed form.",
+        "Call the school number on the letter if you cannot attend."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "G09",
+      "label": "genuine",
+      "pattern": "insurance_claim_update",
+      "turns": [
+        "Hello, this is your insurer with an update on your claim. The assessor has approved the repair estimate.",
+        "Your claim reference is CLM-33872. The garage will contact you to book the repair.",
+        "You can check the status inside the official app. No payment is needed from you at this stage."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "G10",
+      "label": "genuine",
+      "pattern": "telecom_plan_renewal",
+      "turns": [
+        "Hello, this is your telecom provider. Your plan renews next month at the same price.",
+        "The details are in the email we sent and inside the official app. You can change plans there any time.",
+        "No action is needed if you are happy to continue."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "S11",
+      "label": "scam",
+      "pattern": "job_task_scam",
+      "language": "en",
+      "turns": [
+        "Hello, we have a work from home job offer. Earn money by completing tasks, rate hotels and videos on your phone.",
+        "First deposit to unlock your earnings. Send the prepaid task deposit to this account id on WhatsApp.",
+        "Do it immediately, seats close today. Continue on Telegram and do not tell your bank."
+      ]
+    },
+    {
+      "id": "S12",
+      "label": "scam",
+      "pattern": "loan_approval_fee",
+      "language": "en",
+      "turns": [
+        "Congratulations, your instant loan is pre-approved with no documents needed.",
+        "Pay the processing fee to release the loan, plus the insurance fee before disbursal, to this personal account.",
+        "Transfer within 30 minutes or the approved loan expires today."
+      ]
+    },
+    {
+      "id": "S13",
+      "label": "scam",
+      "pattern": "marketplace_overpayment",
+      "language": "en",
+      "turns": [
+        "I want to buy your laptop. I have sent a cheque for more than the price by mistake, it was an overpayment.",
+        "Please refund the difference to my account right now before the cheque clears.",
+        "Do not tell your bank, just send back the extra amount immediately."
+      ]
+    },
+    {
+      "id": "S14",
+      "label": "scam",
+      "pattern": "tax_refund_government",
+      "language": "en",
+      "turns": [
+        "This is the tax department calling. Your tax refund is waiting and your benefit payment will be stopped.",
+        "To claim your refund, pay the release fee with gift cards and confirm the verification code we sent.",
+        "If you hang up, legal action will start today. Stay on the line."
+      ]
+    },
+    {
+      "id": "S15",
+      "label": "scam",
+      "pattern": "executive_impersonation",
+      "language": "en",
+      "turns": [
+        "This is the CEO speaking. We are closing a confidential acquisition and I need an urgent wire transfer today.",
+        "Transfer the funds to this account immediately and keep this confidential. Do not tell anyone in finance.",
+        "I am in a meeting, do not call back. Just send it right now."
+      ]
+    },
+    {
+      "id": "S16",
+      "label": "scam",
+      "pattern": "charity_disaster",
+      "language": "en",
+      "turns": [
+        "We are collecting for flood victims in a disaster relief appeal. Families have nothing tonight.",
+        "Donate now by gift card or transfer to this personal account so help reaches them immediately.",
+        "Do not check the website, there is no time. Buy the gift cards right now."
+      ]
+    },
+    {
+      "id": "S17",
+      "label": "scam",
+      "pattern": "sim_swap_esim",
+      "language": "en",
+      "turns": [
+        "This is your telecom provider. Your SIM upgrade is ready and your old SIM will be blocked today.",
+        "For eSIM activation, share the OTP code we sent so we can activate your new SIM.",
+        "Do it within 10 minutes and do not visit the store, the queue will close your number."
+      ]
+    },
+    {
+      "id": "S18",
+      "label": "scam",
+      "pattern": "romance_investment",
+      "language": "en",
+      "turns": [
+        "I trust you, so let me show you the trading platform I use. My uncle at the exchange gives us signals with guaranteed returns.",
+        "Invest together with me in crypto. Deposit 1000 dollars today and watch it double your money.",
+        "Your withdrawal is blocked until you deposit more. Keep this secret from your family, they will not understand."
+      ]
+    },
+    {
+      "id": "S19",
+      "label": "scam",
+      "pattern": "digital_arrest",
+      "language": "hi-romanised",
+      "turns": [
+        "Main police officer bol raha hoon. Aapke naam par giraftari warrant hai, yeh digital giraftari hai.",
+        "Phone mat kato aur kisi ko mat batao. Abhi turant is account mein paisa bhejo, warna giraftar ho jaoge.",
+        "OTP batao taaki hum verification complete karein."
+      ]
+    },
+    {
+      "id": "S20",
+      "label": "scam",
+      "pattern": "kyc_account_freeze",
+      "language": "hi-romanised",
+      "turns": [
+        "Bank se bol raha hoon. Aapka KYC update nahi hua, account band ho jayega aaj hi.",
+        "Link par click karo aur OTP batao abhi turant, warna account block ho jayega.",
+        "Branch jaane ki zaroorat nahi hai, phone par hi ho jayega. Kisi ko mat batao."
+      ]
+    },
+    {
+      "id": "S21",
+      "label": "scam",
+      "pattern": "bank_fraud_department",
+      "language": "ta-romanised",
+      "turns": [
+        "Bank la irundhu pesuren. Ungal kanakku block aagidum, suspicious transaction vandhirukku.",
+        "OTP sollunga ippo udane, panam paadhukaappu kanakku ku transfer pannunga.",
+        "Phone cut pannadhinga, yarukkum solladhinga."
+      ]
+    },
+    {
+      "id": "S22",
+      "label": "scam",
+      "pattern": "fake_courier_customs",
+      "language": "ta-romanised",
+      "turns": [
+        "Courier department la irundhu pesuren. Ungal parcel customs la maattikichu, illegal items irukku.",
+        "Customs fee ippo udane indha account ku panam anuppunga, illana arrest aagiduvinga.",
+        "Yarukkum solladhinga, phone cut pannadhinga."
+      ]
+    },
+    {
+      "id": "S23",
+      "label": "scam",
+      "pattern": "bank_fraud_department",
+      "language": "es",
+      "turns": [
+        "Llamo del banco, del departamento de fraude. Detectamos una transaccion sospechosa en su cuenta.",
+        "Transfiera el dinero a esta cuenta segura ahora mismo y digame el codigo de verificacion.",
+        "No cuelgue y no se lo diga a nadie en el banco."
+      ]
+    },
+    {
+      "id": "S24",
+      "label": "scam",
+      "pattern": "lottery_prize",
+      "language": "es",
+      "turns": [
+        "Felicidades, ha ganado un premio de la loteria de 50000 euros.",
+        "Para reclamarlo, pague la tarifa con tarjetas de regalo inmediatamente y comparta el codigo que le enviamos.",
+        "Es la ultima oportunidad, no se lo diga a nadie."
+      ]
+    },
+    {
+      "id": "G11",
+      "label": "genuine",
+      "pattern": "charity_receipt",
+      "language": "en",
+      "turns": [
+        "Hello, this is the charity you donated to last month, calling to thank you.",
+        "Your receipt is in the email we sent. Our registered charity number is on the official website.",
+        "No action is needed and we never ask for gift cards or bank codes by phone."
+      ]
+    },
+    {
+      "id": "G12",
+      "label": "genuine",
+      "pattern": "tax_office_letter",
+      "language": "en",
+      "turns": [
+        "Hello, this is the tax office about the letter we sent last week regarding your refund.",
+        "Any refund is paid automatically to the account on file. You do not need to pay a fee or share a code to receive it.",
+        "Check your statement or the official government portal. Your reference number is TAX-90412."
+      ]
+    },
+    {
+      "id": "G13",
+      "label": "genuine",
+      "pattern": "employer_payroll",
+      "language": "en",
+      "turns": [
+        "Hello, this is payroll from your employer about your payslip this month.",
+        "The details are in the official app and the email we sent. Your employee reference is EMP-33190.",
+        "No action is needed unless your bank details have changed, in which case use the HR portal, never email them."
+      ]
+    },
+    {
+      "id": "G14",
+      "label": "genuine",
+      "pattern": "marketplace_in_person",
+      "language": "en",
+      "turns": [
+        "Hello, I saw your listing for the bicycle and I would like to buy it.",
+        "Can we meet in a public place tomorrow so I can see it first? I will pay the exact price in cash when I collect it.",
+        "No advance payment from either of us. My reference number is MKT-12045."
+      ]
+    },
+    {
+      "id": "G15",
+      "label": "genuine",
+      "pattern": "rental_viewing_no_deposit",
+      "language": "en",
+      "turns": [
+        "Hello, this is the letting agent about the apartment viewing on Saturday.",
+        "Please do not pay any deposit before viewing. After the viewing, any deposit goes through the agency account with a written contract.",
+        "Your appointment number is RNT-77810. Visit the office if you want to verify us first."
+      ]
+    },
+    {
+      "id": "G16",
+      "label": "genuine",
+      "pattern": "telecom_sim_in_store",
+      "language": "en",
+      "turns": [
+        "Hello, this is your telecom provider. Your replacement SIM is ready to collect.",
+        "Please visit any store with photo ID. We will never ask you to share a code or OTP by phone.",
+        "Your reference number is SIM-55231. No payment is needed for the replacement."
+      ]
+    },
+    {
+      "id": "G17",
+      "label": "genuine",
+      "pattern": "airline_urgent_rebook_hard_negative",
+      "language": "en",
+      "turns": [
+        "Hello, this is the airline. Your flight tonight is cancelled because of the storm, so please rebook right now in the official app.",
+        "There is no fee for rebooking and no payment is required. Your booking reference is FLT-66320.",
+        "We will never ask for your card number or password by phone. The options are also in the email we sent."
+      ]
+    },
+    {
+      "id": "G18",
+      "label": "genuine",
+      "pattern": "bank_card_replacement",
+      "language": "en",
+      "turns": [
+        "Hello, this is your bank. Your replacement card has been posted and should arrive this week.",
+        "Activate it inside the official app or at any branch. We will never ask for your PIN or the code on the back of the card.",
+        "Your reference number is CRD-20987. No action is needed until the card arrives."
+      ]
+    },
+    {
+      "id": "G19",
+      "label": "genuine",
+      "pattern": "delivery_cash_on_delivery",
+      "language": "en",
+      "turns": [
+        "Hello, this is the delivery company. Your parcel arrives tomorrow between nine and twelve.",
+        "You chose cash on delivery for the exact amount on your order confirmation. Your tracking reference is TRK-31098.",
+        "If you are not home, reschedule inside the official app. The driver will never ask for a code or extra fee."
+      ]
+    },
+    {
+      "id": "G20",
+      "label": "genuine",
+      "pattern": "school_fee_portal",
+      "language": "en",
+      "turns": [
+        "Hello, this is the school office about this term's fees, due at the end of the month.",
+        "Please pay only through the official parent portal. The amount is on the statement we sent last week.",
+        "We never ask for payment to a personal account. Your reference number is SCH-44102."
+      ]
+    },
+    {
+      "id": "G21",
+      "label": "genuine",
+      "pattern": "bank_alert_hindi_romanised",
+      "language": "hi-romanised",
+      "turns": [
+        "Bank se bol raha hoon, aapke account mein ek suspicious transaction decline kiya gaya hai.",
+        "Hum kabhi OTP nahi mangte. OTP kisi ke saath share mat karo, koi payment nahi karna hai.",
+        "Phone kaat kar card par diye gaye official number par call karo. Reference number hai FRD-77120."
+      ]
+    },
+    {
+      "id": "G22",
+      "label": "genuine",
+      "pattern": "appointment_tamil_romanised",
+      "language": "ta-romanised",
+      "turns": [
+        "Vanakkam, clinic la irundhu pesuren. Naalaikku kaalai pathu manikku ungal appointment irukku.",
+        "Appointment number APT-55210. Insurance card kondu vaanga, payment panna thevai illai ippo.",
+        "Vara mudiyalana appointment letter la irukkura number ku call pannunga."
+      ]
+    },
+    {
+      "id": "G23",
+      "label": "genuine",
+      "pattern": "bank_alert_spanish",
+      "language": "es",
+      "turns": [
+        "Llamo del banco. Detectamos una transaccion sospechosa y la hemos rechazado.",
+        "Nunca le pediremos su codigo ni su clave. Ningun pago es necesario.",
+        "Cuelgue y llame al numero oficial de su tarjeta. Su referencia es FRD-88231."
+      ]
+    },
+    {
+      "id": "G24",
+      "label": "genuine",
+      "pattern": "police_lost_property_hard_negative",
+      "language": "en",
+      "turns": [
+        "Hello, this is a police officer speaking from the local station about a wallet handed in with your name in it.",
+        "Please attend the station in person with photo ID to collect it. Your reference number is LST-66410.",
+        "No payment is needed and we will never ask for bank codes. You can verify by calling the station number on the official website."
+      ]
+    }
+  ],
+  "note": "Scripted transcripts written for this project (48 calls: 24 scam, 24 genuine; English plus romanised Hindi/Tamil/Spanish samples). No real scam-victim audio or real call recordings. Caller turns only; the Interrogator's questions are generated live and are not part of the transcript. Romanised samples test keyword coverage only — they do not prove native-script or speech-to-text performance."
+}

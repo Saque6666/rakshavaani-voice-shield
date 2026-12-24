@@ -61,12 +61,17 @@ test('server: pages, health, analyze, twiml guard, 404', async (t) => {
   assert.equal(r.verdict, 'scam');
   assert.equal((await fetch(base + '/twiml')).status, 503); // no PUBLIC_WS_URL yet
   assert.equal((await fetch(base + '/nope')).status, 404);
-  const tax = await (await fetch(base + '/api/taxonomy')).json(); assert.equal(tax.length, 12);
+  const tax = await (await fetch(base + '/api/taxonomy')).json(); assert.equal(tax.length, 18);
 });
-test('eval set: 20 calls, detection and false positives reported', async () => {
+test('eval set: 48 scripted calls, detection and false positives reported', async () => {
   const { runEval } = require('../eval/run-eval');
   const { summary, rows } = await runEval();
-  assert.equal(rows.length, 20);
-  assert.equal(summary.falsePositives_genuineFlagged, '0/10');
-  assert.equal(summary.falseNegatives_scamMissed, '0/10');
+  assert.equal(rows.length, 48);
+  assert.equal(rows.filter(r => r.label === 'scam').length, 24);
+  assert.equal(rows.filter(r => r.label === 'genuine').length, 24);
+  assert.equal(summary.falsePositives_genuineFlagged, '0/24');
+  assert.equal(summary.falseNegatives_scamMissed, '0/24');
+  assert.ok(rows.some(r => r.language === 'hi-romanised'));
+  assert.ok(rows.some(r => r.language === 'ta-romanised'));
+  assert.ok(rows.some(r => r.language === 'es'));
 });

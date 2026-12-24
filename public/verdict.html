@@ -3,19 +3,28 @@
 <link rel="stylesheet" href="/styles.css"></head><body>
 <header><div class="logo">R</div><div><h1>RakshaVaani Voice Shield</h1><p>The scam-call interrogator · Twilio Conversation Relay</p></div><nav><a href="/" class="">Dashboard</a><a href="/verdict" class="active">Live verdict</a><a href="/eval" class="">Eval</a><a href="/about" class="">About</a></nav></header>
 <main>
-<section class="hero"><h2>Live verdict feed</h2><p>Every phone call and web interrogation lands here as it happens — verdict, score, matched pattern, and quoted red flags. This page polls the server every two seconds.</p></section>
-<div id="feed"><p style="color:var(--muted)">Waiting for the first call… run the simulator on the dashboard, or dial the Twilio number once it is wired.</p></div></main>
+<section class="hero"><h2>Live verdict feed</h2><p>One card per call, updating as the interrogation happens — verdict, risk score, matched pattern, the exact red flags quoted from the caller, and what to do next. Polls every two seconds. Dial the number on the Devpost page and keep this open.</p></section>
+<div id="feed" aria-live="polite"><p style="color:var(--muted)">Waiting for the first call… run the simulator on the dashboard, or dial the Twilio number once it is wired.</p></div></main>
 <footer><span>Founded by Mohammed Saque N</span><span>·</span><a href="https://rakshavaani.vercel.app">RakshaVaani</a><span>·</span><span>Scripted demo data only — no real victim audio</span><span>·</span><span>© 2026 Mohammed Saque N</span></footer>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LABEL={scam:'SCAM — hang up',suspicious:'SUSPICIOUS — verify independently',likely_genuine:'LIKELY GENUINE'};
+function card(r,latest){const flags=(r.redFlags||[]).map(f=>`<li><strong>${esc(f.label)}</strong> <span class="weight">+${f.weight}</span><blockquote>“${esc(f.quote)}”</blockquote></li>`).join('');
+ const cues=(r.legitimacyCues||[]).map(f=>`<li><strong>${esc(f.label)}</strong> <span class="weight">${f.weight}</span><blockquote>“${esc(f.quote)}”</blockquote></li>`).join('');
+ return `<div class="verdict ${r.verdict}${latest?' latest':''}">
+ <div class="row" style="justify-content:space-between"><span class="verdict-label">${LABEL[r.verdict]||esc(r.verdict)}</span>
+ <span><span class="tag">${esc(r.source)}</span><span class="tag">turn ${r.turn||''}${r.done?' · final':''}</span><span class="tag">${new Date(r.at).toLocaleTimeString()}</span></span></div>
+ <div class="score">${r.score}<span class="score-max">/100 risk</span></div>
+ <div class="meter" role="img" aria-label="Risk score ${r.score} out of 100"><div class="meter-fill ${r.verdict}" style="width:${r.score}%"></div></div>
+ <p class="headline">${esc(r.headline)}</p>${(r.patterns||[]).map(p=>`<span class="tag">${esc(p.label)}</span>`).join('')}
+ ${flags?`<h4>Red flags — quoted from the caller</h4><ul class="flags">${flags}</ul>`:'<p>No red flags.</p>'}
+ ${cues?`<h4>Legitimacy cues</h4><ul class="flags cues">${cues}</ul>`:''}
+ ${(r.advice||[]).length?`<h4>What to do</h4><ul>${r.advice.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}
+ ${(r.transcript||[]).length?`<details><summary>Caller transcript (${r.transcript.length} turns)</summary><ol>${r.transcript.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></details>`:''}
+ </div>`}
 async function load(){try{const rows=await(await fetch('/api/verdicts')).json();
  if(!rows.length)return;
- document.getElementById('feed').innerHTML=rows.map(r=>`<div class="verdict ${r.verdict}">
- <div class="row" style="justify-content:space-between"><strong>${esc(r.verdict.replace('_',' ').toUpperCase())}</strong>
- <span class="tag">${esc(r.source)}</span><span class="tag">${new Date(r.at).toLocaleTimeString()}</span></div>
- <div class="score">${r.score}<span style="font-size:18px;color:var(--muted)">/100</span></div>
- <p>${esc(r.headline)}</p>${(r.patterns||[]).map(p=>`<span class="tag">${esc(p.label)}</span>`).join('')}
- <ul>${(r.redFlags||[]).map(f=>`<li><strong>${esc(f.label)}</strong> (+${f.weight}) — “${esc(f.quote)}”</li>`).join('')||'<li>No red flags.</li>'}</ul></div>`).join('');
+ document.getElementById('feed').innerHTML=rows.map((r,i)=>card(r,i===0)).join('');
 }catch(e){}}
 load();setInterval(load,2000);
 </script></body></html>

@@ -6,6 +6,11 @@
 <section class="hero"><span class="badge">TRACK 1 · VOICE AI AGENT</span>
 <h2>Don't just detect the scam call.<br>Interrogate it.</h2>
 <p>Call the number, describe or replay what the suspicious caller said, and a three-agent crew cross-examines the story in real time — then delivers a verdict with the exact red flags quoted back, before any money moves.</p></section>
+<section class="card judge-flow" aria-label="Judge demo flow"><h3>Judge demo — 60 seconds</h3>
+<ol class="steps"><li><strong>Dial / load a script.</strong> Call the Twilio number on the Devpost page, or press “Load scam script” below.</li>
+<li><strong>Read the caller’s lines.</strong> The agent interrogates back — answer as the scammer would, or improvise your own scam.</li>
+<li><strong>Watch the verdict.</strong> Score, matched pattern and the exact quoted red flags update here and on <a href="/verdict">Live verdict</a>.</li>
+<li><strong>Try to fool it.</strong> Load the genuine bank alert or police lost-property call — it must <em>not</em> be flagged.</li></ol></section>
 <div class="grid">
 <div class="card"><p class="role">01 · Scout</p><h3>Extracts the claims</h3><p>Who they claim to be, what they ask for, which pressure tactics they use — OTP harvesting, secrecy, stay-on-the-line, personal-account payment.</p></div>
 <div class="card"><p class="role">02 · Interrogator</p><h3>Asks what breaks scripts</h3><p>"I will hang up and call the number on my card — what is your name and case reference?" Genuine callers answer. Scammers threaten, deflect, or flee.</p></div>
@@ -17,7 +22,9 @@
 <div class="row"><button id="send">Send caller turn</button>
 <button class="ghost" id="demo-scam">Load scam script</button>
 <button class="ghost" id="demo-genuine">Load genuine bank alert</button>
+<button class="ghost" id="demo-hindi">Load Hindi (romanised) scam</button>
+<button class="ghost" id="demo-police">Load genuine police call</button>
 <button class="ghost" id="reset">Reset</button></div>
-<div id="result"></div></section></main>
+<div id="result" aria-live="polite"></div></section></main>
 <footer><span>Founded by Mohammed Saque N</span><span>·</span><a href="https://rakshavaani.vercel.app">RakshaVaani</a><span>·</span><span>Scripted demo data only — no real victim audio</span><span>·</span><span>© 2026 Mohammed Saque N</span></footer>
 <script src="/app.js"></script></body></html>

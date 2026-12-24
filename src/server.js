@@ -12,8 +12,15 @@ const MIME = { '.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'tex
 /* In-memory live verdict feed (demo scope; swap for a database in production). */
 const verdictFeed = [];
 function record(sessionId, r, source) {
-  verdictFeed.unshift({ sessionId, source, at: new Date().toISOString(), verdict: r.verdict, score: r.score,
-    headline: r.headline, patterns: r.patterns, redFlags: r.redFlags.slice(0,5), transcript: r.transcript });
+  /* One evolving card per session: judges watch the same call's verdict
+     sharpen turn by turn instead of scrolling duplicate entries. */
+  const entry = { sessionId, source, at: new Date().toISOString(), verdict: r.verdict, score: r.score,
+    headline: r.headline, advice: r.advice || [], patterns: r.patterns, redFlags: r.redFlags.slice(0,5),
+    legitimacyCues: (r.legitimacyCues || []).slice(0,5), transcript: r.transcript,
+    turn: r.turn || (r.transcript || []).length, done: !!r.done };
+  const existing = verdictFeed.findIndex(e => e.sessionId === sessionId);
+  if (existing >= 0) verdictFeed.splice(existing, 1);
+  verdictFeed.unshift(entry);
   verdictFeed.length = Math.min(verdictFeed.length, 50);
 }
 const relay = createRelayHandler({ onVerdict: (id, r) => record(id, r, 'phone') });

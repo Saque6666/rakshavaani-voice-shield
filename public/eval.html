@@ -3,13 +3,25 @@
 <link rel="stylesheet" href="/styles.css"></head><body>
 <header><div class="logo">R</div><div><h1>RakshaVaani Voice Shield</h1><p>The scam-call interrogator · Twilio Conversation Relay</p></div><nav><a href="/" class="">Dashboard</a><a href="/verdict" class="">Live verdict</a><a href="/eval" class="active">Eval</a><a href="/about" class="">About</a></nav></header>
 <main>
-<section class="hero"><h2>20-call evaluation</h2><p>10 scripted scam calls, 10 scripted genuine calls — including the hard negatives: a real bank fraud alert and a real courier call. Run live against the same crew that answers the phone.</p></section>
-<div class="grid" id="summary"></div><div style="overflow-x:auto"><table id="tbl"><thead><tr><th>ID</th><th>Label</th><th>Pattern</th><th>Verdict</th><th>Score</th><th>Strict</th></tr></thead><tbody></tbody></table></div>
-<p style="color:var(--muted);line-height:1.6"><strong>Limits, stated plainly:</strong> transcripts are scripted, in English, and written by the project author against the same taxonomy the detector implements. This proves the crew implements the taxonomy and does not false-flag hard negatives — it is not field accuracy on real calls. That needs consented, labelled call data and multilingual testing.</p></main>
+<section class="hero"><h2>48-call scripted evaluation</h2><p>24 scripted scam calls, 24 scripted genuine calls — English plus romanised Hindi, Tamil and Spanish. Hard negatives include a genuine bank fraud alert, urgent airline rebooking, a police lost-property call, and genuine multilingual alerts that mention OTPs only to say “never share”. Run live against the same crew that answers the phone.</p></section>
+<div class="grid" id="summary"></div>
+<div class="row" role="group" aria-label="Filter eval rows">
+<button class="ghost filter" data-filter="all">All 48</button>
+<button class="ghost filter" data-filter="scam">Scam</button>
+<button class="ghost filter" data-filter="genuine">Genuine</button>
+<button class="ghost filter" data-filter="multilingual">Multilingual</button>
+<button class="ghost filter" data-filter="fail">Strict fails</button></div>
+<div style="overflow-x:auto"><table id="tbl"><thead><tr><th>ID</th><th>Label</th><th>Language</th><th>Pattern</th><th>Verdict</th><th>Score</th><th>Strict</th></tr></thead><tbody></tbody></table></div>
+<p style="color:var(--muted);line-height:1.6"><strong>Limits, stated plainly:</strong> transcripts are scripted and written by the project author against the same taxonomy the detector implements. Multilingual samples are romanised text, not native script or speech-to-text output, so they test keyword coverage only. This proves the crew implements the taxonomy and does not false-flag these hard negatives — it is not field accuracy on real calls. That needs consented, labelled call data, native-script/ASR-noise testing, and adversarial paraphrases.</p></main>
 <footer><span>Founded by Mohammed Saque N</span><span>·</span><a href="https://rakshavaani.vercel.app">RakshaVaani</a><span>·</span><span>Scripted demo data only — no real victim audio</span><span>·</span><span>© 2026 Mohammed Saque N</span></footer>
 <script>
-fetch('/api/eval').then(r=>r.json()).then(d=>{
- document.getElementById('summary').innerHTML=Object.entries(d.summary).map(([k,v])=>`<div class="card"><p class="role">${k.replaceAll('_',' ')}</p><div class="score" style="font-size:36px">${v}</div></div>`).join('');
- document.querySelector('#tbl tbody').innerHTML=d.rows.map(r=>`<tr><td>${r.id}</td><td>${r.label}</td><td>${r.pattern}</td><td>${r.verdict}</td><td>${r.score}</td><td class="${r.strictPass?'pass':'fail'}">${r.strictPass?'PASS':'FAIL'}</td></tr>`).join('');
-});
+const LABELS={total:'Scripted calls',strictAccuracy:'Strict accuracy',scamDetection_flaggedScamOrSuspicious:'Scams flagged (scam/suspicious)',scamExactVerdict:'Scams exact “scam” verdict',falsePositives_genuineFlagged:'False positives (genuine flagged)',falseNegatives_scamMissed:'False negatives (scams missed)'};
+let ROWS=[];
+function render(filter){const rows=ROWS.filter(r=>filter==='all'||(filter==='multilingual'?r.language!=='en':filter==='fail'?!r.strictPass:r.label===filter));
+ document.querySelector('#tbl tbody').innerHTML=rows.map(r=>`<tr><td>${r.id}</td><td>${r.label}</td><td>${r.language}</td><td>${r.pattern}</td><td>${r.verdict}</td><td>${r.score}</td><td class="${r.strictPass?'pass':'fail'}">${r.strictPass?'PASS':'FAIL'}</td></tr>`).join('')||'<tr><td colspan="7">No rows in this filter.</td></tr>';}
+fetch('/api/eval').then(r=>r.json()).then(d=>{ROWS=d.rows;
+ const cards=Object.entries(d.summary).flatMap(([k,v])=>v&&typeof v==='object'?Object.entries(v).map(([lang,val])=>[`Strict accuracy · ${lang}`,val]):[[LABELS[k]||k,v]]);
+ document.getElementById('summary').innerHTML=cards.map(([k,v])=>`<div class="card"><p class="role">${k}</p><div class="score" style="font-size:36px">${v}</div></div>`).join('');
+ render('all');});
+document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>render(b.dataset.filter));
 </script></body></html>

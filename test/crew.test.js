@@ -6,8 +6,8 @@ const { nextQuestion } = require('../src/interrogator');
 const { CallSession, analyse } = require('../src/crew');
 const { TAXONOMY } = require('../src/taxonomy');
 
-test('taxonomy has 12 international patterns with angles', () => {
-  assert.equal(TAXONOMY.length, 12);
+test('taxonomy has 18 international patterns with angles', () => {
+  assert.equal(TAXONOMY.length, 18);
   for (const t of TAXONOMY) { assert.ok(t.label && t.description && t.angle && t.tells.length >= 3, t.id); }
 });
 test('scout catches OTP harvesting with a quote', () => {

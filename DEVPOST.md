@@ -3,8 +3,8 @@
 **Project name:** RakshaVaani Voice Shield — the scam-call interrogator
 **Track:** Track 1: The Voice AI Agent
 **Phone number for judges:** [INSERT TWILIO NUMBER — international format]
-**Repo:** [INSERT PUBLIC GITHUB URL] · **Demo video:** [INSERT YOUTUBE URL, <3 min]
-**Live verdict page:** [INSERT DEPLOYED URL]/verdict
+**Repo:** https://github.com/Saque6666/rakshavaani-voice-shield · **Demo video:** [INSERT YOUTUBE URL, <3 min]
+**Live verdict page:** https://rakshavaani-voice-shield.vercel.app/verdict
 
 ## Inspiration
 Phone scams don't hack devices; they hack people — with urgency, secrecy, and
@@ -72,7 +72,7 @@ scam detection 30/30, false positives 0/30, false negatives 0/30. Stated
 plainly: transcripts are scripted and author-written against the same
 taxonomy, and multilingual samples are romanised text, not native script or
 speech-to-text output — so this validates the implementation, not field
-accuracy. No real victim audio is used anywhere. 35 automated tests pass
+accuracy. No real victim audio is used anywhere. 44 automated tests pass
 (`node --test`), including a mock-Twilio Conversation Relay end-to-end test
 over a real WebSocket.
 
@@ -116,11 +116,11 @@ pages, and eval in this repo are new work built during the submission period.
 2. Call again and read a genuine script (G01, the bank fraud alert, or G24,
    the police lost-property call). It should verdict "likely genuine" — the
    false-positive test.
-3. Watch [LIVE URL]/verdict during the call (one card per call, quoted red
-   flags); try the web simulator at [LIVE URL]/ (scam, genuine, Hindi
+3. Watch https://rakshavaani-voice-shield.vercel.app/verdict during the call (one card per call, quoted red
+   flags); try the web simulator at https://rakshavaani-voice-shield.vercel.app/ (scam, genuine, Hindi
    romanised and police presets) and the 60-call eval table at
-   [LIVE URL]/eval. Re-open any finished call at [LIVE URL]/history and
-   export its report; change verdict thresholds at [LIVE URL]/settings and
+   https://rakshavaani-voice-shield.vercel.app/eval. Re-open any finished call at https://rakshavaani-voice-shield.vercel.app/history and
+   export its report; change verdict thresholds at https://rakshavaani-voice-shield.vercel.app/settings and
    watch the same script score differently.
 4. Interrupt the agent mid-sentence and stay silent once — turn-taking
    should recover gracefully.

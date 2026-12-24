@@ -1,7 +1,7 @@
 # RakshaVaani Voice Shield — the scam-call interrogator
 
 **Twilio Voice AI Hackathon · Track 1: The Voice AI Agent**
-Founded by **Mohammed Saque N** · Built on [RakshaVaani](https://rakshavaani.vercel.app)
+SAQUE · Built on [RakshaVaani](https://rakshavaani.vercel.app)
 
 **Live demo:** https://rakshavaani-voice-shield.vercel.app — the full HTTP app
 (simulator, `POST /api/call`, taxonomy, eval, settings, history). Honest
@@ -80,7 +80,7 @@ Potential Impact, Innovation/Idea, Presentation.
 
 | Criterion | Evidence in this repo |
 |---|---|
-| Technological Implementation | Real Conversation Relay wiring (`src/twiml.js`, `src/relay.js`, in-repo RFC 6455 WebSocket framing), partial-prompt/interrupt/DTMF handling, deterministic crew + optional LLM advisory hook, persistent settings and call history, mock-Twilio WebSocket end-to-end test, 35 automated tests |
+| Technological Implementation | Real Conversation Relay wiring (`src/twiml.js`, `src/relay.js`, in-repo RFC 6455 WebSocket framing), partial-prompt/interrupt/DTMF handling, deterministic crew + optional LLM advisory hook, persistent settings and call history, mock-Twilio WebSocket end-to-end test, 44 automated tests |
 | Design | Natural interrogation turn-taking, spoken verdict with reasons, live verdict page with quoted red flags and advice, graceful handling of genuine callers (legitimacy cues), per-turn trace showing why each question was asked |
 | Potential Impact | Phone scams are a global, high-loss problem; a dial-in shield helps at the moment of the call, before money moves, for anyone who can make a phone call |
 | Innovation/Idea | Adversarial by design: the agent cross-examines the caller instead of taking orders; reactions to verification questions are themselves scored |
@@ -91,7 +91,7 @@ Potential Impact, Innovation/Idea, Presentation.
 
 ```bash
 node src/server.js          # http://localhost:8080
-node --test                 # 35 tests
+node --test                 # 44 tests
 node eval/run-eval.js       # 60-call scripted eval -> eval/RESULTS.md
 ```
 

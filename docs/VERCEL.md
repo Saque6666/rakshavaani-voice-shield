@@ -36,7 +36,7 @@ it is not the phone line.
 
 ```sh
 node src/server.js   # http://localhost:8080 — Relay on /relay, history in data/
-npm test             # 35 tests, incl. a mock-Twilio Relay end-to-end test
+npm test             # 44 tests, incl. a mock-Twilio Relay end-to-end test
 ```
 
 ## Files

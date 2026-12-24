@@ -10,7 +10,7 @@ stay live and free for judges until judging ends.
 ## Phase 0 — before touching Twilio (any time)
 
 1. Run locally: `node src/server.js`, open `http://localhost:8080`.
-2. `node --test` (35 tests) and `node eval/run-eval.js` (60 scripted calls)
+2. `node --test` (44 tests) and `node eval/run-eval.js` (60 scripted calls)
    must be green. Read `eval/RESULTS.md` — scripted eval, honest limits.
 3. Try the dashboard scripts: scam, genuine bank alert, Hindi (romanised)
    scam, genuine police call. Keep `/verdict` open in a second tab.

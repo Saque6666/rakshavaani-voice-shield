@@ -1,0 +1,1 @@
+{"$schema":"https://openapi.vercel.sh/vercel.json","env":{"VOICE_SHIELD_DATA_DIR":"/tmp/voice-shield-data"},"rewrites":[{"destination":"/api/index","source":"/(.*)"}]}

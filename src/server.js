@@ -63,6 +63,10 @@ function createServer(env = process.env) {
     const url = new URL(req.url, 'http://localhost'); const p = url.pathname;
     try {
       if (p === '/api/health') return json(res, 200, { ok: true, service: 'rakshavaani-voice-shield',
+        /* On Vercel VOICE_SHIELD_DATA_DIR=/tmp: history/settings are
+           per-instance only and the /relay WebSocket cannot run there. */
+        storage: env.VOICE_SHIELD_DATA_DIR ? 'ephemeral-tmp' : 'local-file',
+        relaySupported: !env.VOICE_SHIELD_DATA_DIR,
         twilioConfigured: !!env.PUBLIC_WS_URL, llmConfigured: !!(env.LLM_API_KEY && env.LLM_MODEL),
         settings: { language: settings.load().language, strictness: settings.load().strictness },
         historyCalls: store.listCalls().length });
